@@ -1,0 +1,81 @@
+name: "Deploy Resources - Manual - ENV"
+on: workflow_dispatch
+env:
+  environment: "dev"
+  awsregion: "us-west-2"
+jobs:
+  deploy-resources:
+    runs-on: [elastic-runner-ENV]
+    steps:
+      - name: "Checkout Repository"
+        uses: actions/checkout@v3
+        with:
+          repository: ${{ env.GITHUB_REPOSITORY }}
+      - name: "Configure AWS Credentials Environment"
+        uses: aws-actions/configure-aws-credentials@v1
+        with:
+         aws-access-key-id: ${{ secrets.AWS_ACCESS_INFRADEV }}
+         aws-secret-access-key: ${{ secrets.AWS_SECRET_INFRADEV }}
+         aws-region: ${{ env.awsregion }}
+      - name: "Setup Terraform"
+        uses: hashicorp/setup-terraform@v2
+        with:
+          terraform_wrapper: false
+      - name: "Running Terraform"
+        run: |
+              export TF_VAR_repo=$(echo $GITHUB_REPOSITORY | cut -d "/" -f 2)
+              terraform init -backend=true -backend-config="key=${{ env.environment }}/$TF_VAR_repo.tfstate" -backend-config="access_key=${{ secrets.AWS_ACCESS_INFRASVC }}" -backend-config="secret_key=${{ secrets.AWS_SECRET_INFRASVC }}"
+              terraform plan -var-file="tfvars/${{ env.environment }}.tfvars" -out=${{ env.environment }}.tfplan
+              terraform apply -auto-approve -input=false ${{ env.environment }}.tfplan
+  infracost:
+    env:
+      awsregion: "us-west-2"
+      TF_ROOT: .
+    needs: deploy-resources
+    runs-on: [elastic-runner-prd]
+    steps:
+      - name: "Configure AWS Credentials Environment"
+        uses: aws-actions/configure-aws-credentials@v1
+        with:
+         aws-access-key-id: ${{ secrets.AWS_ACCESS_INFRASVC }}
+         aws-secret-access-key: ${{ secrets.AWS_SECRET_INFRASVC }}
+         aws-region: ${{ env.awsregion }}
+      - name: "Setup Infracost"
+        uses: infracost/actions/setup@v2
+        with:
+          api-key: ${{ secrets.INFRACOST_API_KEY }}
+      - name: "Checkout to Repository"
+        uses: actions/checkout@v3
+        with:
+          repository: ${{ env.GITHUB_REPOSITORY }}
+      - name: Generate Infracost cost estimate baseline
+        run: |
+          aws s3 ls s3://infracost-svc/neon-pagamentos-development/ > directories.txt
+          if grep -q $(echo $GITHUB_REPOSITORY | cut -d "/" -f 2) directories.txt; then
+            aws s3 cp s3://infracost-svc/neon-pagamentos-development/$(echo $GITHUB_REPOSITORY | cut -d "/" -f 2)/last-cost.json last-cost.json  
+            infracost diff --path=${{ env.TF_ROOT }} \
+                           --terraform-var-file tfvars/${{ env.environment }}.tfvars \
+                           --compare-to last-cost.json \
+                           --show-skipped \
+                           | tee infracost_log.txt
+            infracost breakdown --path=${{ env.TF_ROOT }} \
+                                --terraform-var-file tfvars/${{ env.environment }}.tfvars \
+                                --format=json \
+                                --out-file=last-cost.json
+            aws s3 cp last-cost.json s3://infracost-svc/neon-pagamentos-development/$(echo $GITHUB_REPOSITORY | cut -d "/" -f 2)/last-cost.json
+          else
+            infracost breakdown --path=${{ env.TF_ROOT }} \
+                                --terraform-var-file tfvars/${{ env.environment }}.tfvars \
+                                --show-skipped \
+                                | tee infracost_log.txt
+            infracost breakdown --path=${{ env.TF_ROOT }} \
+                                --terraform-var-file tfvars/${{ env.environment }}.tfvars \
+                                --format=json \
+                                --out-file=last-cost.json
+            aws s3 cp last-cost.json s3://infracost-svc/neon-pagamentos-development/$(echo $GITHUB_REPOSITORY | cut -d "/" -f 2)/last-cost.json
+          fi
+          cat infracost_log.txt
+      - uses: actions/upload-artifact@v3
+        with:
+          name: infracost_log.txt
+          path: infracost_log.txt

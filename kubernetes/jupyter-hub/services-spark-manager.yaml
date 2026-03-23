@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: jupyter-fabio-20araujo-20dos-20santos
+  namespace: jhub
+spec:
+  type: ClusterIP
+  ports:
+    - name: driver-rpc
+      port: 7078
+      targetPort: 7078
+    - name: block-managers
+      port: 7079
+      targetPort: 7079
+  selector:
+    hub.jupyter.org/username: fabio-20araujo-20dos-20santos

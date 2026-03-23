@@ -1,0 +1,2071 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": 33,
+  "links": [],
+  "liveNow": false,
+  "panels": [
+    {
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "id": 26,
+      "panels": [],
+      "title": "Quick Read Metrics",
+      "type": "row"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+      },
+      "description": "Ultimo estado do Webserver",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [
+            {
+              "options": {
+                "0": {
+                  "color": "red",
+                  "index": 1,
+                  "text": "DOWN"
+                },
+                "1": {
+                  "color": "green",
+                  "index": 0,
+                  "text": "RUNNING"
+                }
+              },
+              "type": "value"
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 5,
+        "x": 0,
+        "y": 1
+      },
+      "id": 20,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "pluginVersion": "9.5.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+          },
+          "editorMode": "builder",
+          "exemplar": false,
+          "expr": "topk by() (1, kube_pod_status_phase{namespace=\"airflow\", pod=~\"airflow-webserver-.*\"})",
+          "instant": true,
+          "legendFormat": "STATUS pod {{pod}}:",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "Webserver Status",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+      },
+      "description": "Ultimo estado do Scheduler",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [
+            {
+              "options": {
+                "0": {
+                  "color": "red",
+                  "index": 0,
+                  "text": "DOWN"
+                },
+                "1": {
+                  "color": "green",
+                  "index": 1,
+                  "text": "RUNNING"
+                }
+              },
+              "type": "value"
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 5,
+        "x": 5,
+        "y": 1
+      },
+      "id": 21,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "pluginVersion": "9.5.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+          },
+          "editorMode": "builder",
+          "exemplar": false,
+          "expr": "topk(1, kube_pod_status_phase{namespace=\"airflow\", pod=~\"airflow-scheduler-.*\"})",
+          "instant": true,
+          "legendFormat": "Status pod {{pod}}:",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "Scheduler Status",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "postgres",
+        "uid": "ce75a52b-ceff-4aa5-ac17-b6bc54cf24b6"
+      },
+      "description": "Percentual de sucesso de execução das DAGs",
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [],
+          "max": 1,
+          "min": 0,
+          "thresholds": {
+            "mode": "percentage",
+            "steps": [
+              {
+                "color": "dark-red",
+                "value": null
+              },
+              {
+                "color": "#EAB839",
+                "value": 80
+              },
+              {
+                "color": "dark-green",
+                "value": 97
+              }
+            ]
+          },
+          "unit": "percentunit"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 5,
+        "x": 10,
+        "y": 1
+      },
+      "id": 17,
+      "options": {
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "max"
+          ],
+          "fields": "/^success$/",
+          "values": true
+        },
+        "showThresholdLabels": false,
+        "showThresholdMarkers": true
+      },
+      "pluginVersion": "9.5.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "postgres",
+            "uid": "ce75a52b-ceff-4aa5-ac17-b6bc54cf24b6"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "group": [],
+          "metricColumn": "none",
+          "rawQuery": true,
+          "rawSql": "Select (count(ti.state) FILTER (WHERE ti.state = 'success')*1.0)/(Case When count(ti.state) = 0 Then 1 Else count(ti.state) End )*1.0 as Success \nfrom task_instance ti\ninner join dag_run dr\non ti.dag_id = dr.dag_id and ti.run_id = dr.run_id \n--where ti.queued_dttm  >= now() -  interval '6 month'\nwhere $__timeFilter(ti.queued_dttm)",
+          "refId": "A",
+          "select": [
+            [
+              {
+                "params": [
+                  "duration"
+                ],
+                "type": "column"
+              }
+            ]
+          ],
+          "sql": {
+            "columns": [
+              {
+                "parameters": [],
+                "type": "function"
+              }
+            ],
+            "groupBy": [
+              {
+                "property": {
+                  "type": "string"
+                },
+                "type": "groupBy"
+              }
+            ],
+            "limit": 50
+          },
+          "table": "task_instance",
+          "timeColumn": "execution_date",
+          "timeColumnType": "timestamp",
+          "where": [
+            {
+              "name": "$__timeFilter",
+              "params": [],
+              "type": "macro"
+            }
+          ]
+        }
+      ],
+      "title": "% Success Rate",
+      "type": "gauge"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+      },
+      "description": "Quantidade de DAGs",
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [],
+          "max": 1300,
+          "min": 1,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 1000
+              },
+              {
+                "color": "red",
+                "value": 1200
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 5,
+        "x": 15,
+        "y": 1
+      },
+      "id": 10,
+      "options": {
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showThresholdLabels": false,
+        "showThresholdMarkers": true
+      },
+      "pluginVersion": "9.5.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+          },
+          "editorMode": "builder",
+          "expr": "airflow_dagbag_size",
+          "legendFormat": "__auto",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Dagbag Size",
+      "type": "gauge"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+      },
+      "description": "OBS: Quando o webserver cai, outro sobe no lugar e a cor no gráfico muda. Assim fica mais facil localizar em que momento o pod caiu.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "axisSoftMax": 1,
+            "axisSoftMin": 0,
+            "barAlignment": 0,
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineInterpolation": "linear",
+            "lineWidth": 10,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [
+            {
+              "options": {
+                "0": {
+                  "color": "red",
+                  "index": 1,
+                  "text": "DOWN"
+                },
+                "1": {
+                  "color": "green",
+                  "index": 0,
+                  "text": "RUNNING"
+                }
+              },
+              "type": "value"
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 5,
+        "x": 0,
+        "y": 5
+      },
+      "id": 9,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": false
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "9.5.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+          },
+          "editorMode": "builder",
+          "expr": "kube_pod_status_phase{namespace=\"airflow\", pod=~\"airflow-webserver-.*\", phase=\"Running\"}",
+          "legendFormat": "STATUS pod {{pod}}:",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Webserver Status Historic",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+      },
+      "description": "OBS: Quando o scheduler cai, outro sobe no lugar e a cor no gráfico muda. Assim fica mais facil localizar em que momento o pod caiu.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "fixedColor": "green",
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "axisSoftMax": 1,
+            "axisSoftMin": 0,
+            "barAlignment": 0,
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineInterpolation": "linear",
+            "lineWidth": 10,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [
+            {
+              "options": {
+                "0": {
+                  "color": "red",
+                  "index": 0,
+                  "text": "DOWN"
+                },
+                "1": {
+                  "color": "green",
+                  "index": 1,
+                  "text": "RUNNING"
+                }
+              },
+              "type": "value"
+            }
+          ],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 5,
+        "x": 5,
+        "y": 5
+      },
+      "id": 8,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": false
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "9.5.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+          },
+          "editorMode": "builder",
+          "expr": "kube_pod_status_phase{namespace=\"airflow\", pod=~\"airflow-scheduler-.*\", phase=\"Running\"}",
+          "legendFormat": "Status pod {{pod}}:",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Scheduler Status Historic",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+      },
+      "description": "Quantidade de SparkKubernetsOperator drivers rodando atualmente",
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [],
+          "max": 100,
+          "min": 1,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 40
+              },
+              {
+                "color": "red",
+                "value": 60
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 5,
+        "x": 10,
+        "y": 5
+      },
+      "id": 14,
+      "options": {
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showThresholdLabels": false,
+        "showThresholdMarkers": true
+      },
+      "pluginVersion": "9.5.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+          },
+          "editorMode": "builder",
+          "exemplar": false,
+          "expr": "sum by(namespace) (kube_pod_status_phase{namespace=\"sparkoperator\", phase=\"Running\", pod=~\".*-driver\"})",
+          "instant": true,
+          "legendFormat": "__auto",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "Spark Drivers",
+      "type": "gauge"
+    },
+    {
+      "datasource": {
+        "type": "postgres",
+        "uid": "ce75a52b-ceff-4aa5-ac17-b6bc54cf24b6"
+      },
+      "description": "Quantidade de DAGs Rodando no momento",
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [],
+          "max": 100,
+          "min": 1,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 50
+              },
+              {
+                "color": "red",
+                "value": 90
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 5,
+        "x": 15,
+        "y": 5
+      },
+      "id": 16,
+      "options": {
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showThresholdLabels": false,
+        "showThresholdMarkers": true
+      },
+      "pluginVersion": "9.5.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "postgres",
+            "uid": "ce75a52b-ceff-4aa5-ac17-b6bc54cf24b6"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "select count(distinct dag_id) from dag_run\nwhere state = 'running'",
+          "refId": "A",
+          "sql": {
+            "columns": [
+              {
+                "parameters": [],
+                "type": "function"
+              }
+            ],
+            "groupBy": [
+              {
+                "property": {
+                  "type": "string"
+                },
+                "type": "groupBy"
+              }
+            ],
+            "limit": 50
+          }
+        }
+      ],
+      "title": "DAGs Rodando",
+      "type": "gauge"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+      },
+      "description": "Tasks que estao na fila para rodarem",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 10,
+        "x": 0,
+        "y": 9
+      },
+      "id": 27,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": false
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+          },
+          "editorMode": "builder",
+          "expr": "airflow_executor_queued_tasks",
+          "legendFormat": "Quantidade de tasks em fila:",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Tasks em Fila",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+      },
+      "description": "Quantidade de tasks rodando no momento",
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [],
+          "max": 300,
+          "min": 1,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 100
+              },
+              {
+                "color": "red",
+                "value": 128
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 5,
+        "x": 10,
+        "y": 9
+      },
+      "id": 19,
+      "options": {
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showThresholdLabels": false,
+        "showThresholdMarkers": true
+      },
+      "pluginVersion": "9.5.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+          },
+          "editorMode": "builder",
+          "exemplar": false,
+          "expr": "airflow_executor_running_tasks",
+          "instant": true,
+          "legendFormat": "Quantidade de Tasks Rodando:",
+          "range": false,
+          "refId": "A"
+        }
+      ],
+      "title": "Tasks Rodando",
+      "type": "gauge"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+      },
+      "description": "Tasks que estao na fila para rodarem no momento",
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [],
+          "max": 50,
+          "min": 1,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 10
+              },
+              {
+                "color": "red",
+                "value": 15
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 4,
+        "w": 5,
+        "x": 15,
+        "y": 9
+      },
+      "id": 18,
+      "options": {
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showThresholdLabels": false,
+        "showThresholdMarkers": true
+      },
+      "pluginVersion": "9.5.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+          },
+          "editorMode": "builder",
+          "expr": "airflow_executor_queued_tasks",
+          "legendFormat": "__auto",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Tasks em Fila",
+      "type": "gauge"
+    },
+    {
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 13
+      },
+      "id": 25,
+      "panels": [],
+      "title": "Time Series Metrics",
+      "type": "row"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+      },
+      "description": "Quantidade de tasks rodando em um determinado horário",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 14
+      },
+      "id": 1,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": false
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+          },
+          "editorMode": "builder",
+          "expr": "airflow_executor_running_tasks",
+          "legendFormat": "Quantidade de Tasks Rodando:",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Running Tasks",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+      },
+      "description": "Quantidade de SparkKubernetsOperator drivers rodando",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 14
+      },
+      "id": 15,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": false
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "9.5.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+          },
+          "editorMode": "builder",
+          "expr": "sum by(namespace) (kube_pod_status_phase{namespace=\"sparkoperator\", phase=\"Running\", pod=~\".*-driver\"})",
+          "legendFormat": "SparkOperator Drivers:",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Spark Operator Jobs (drivers)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+      },
+      "description": "Number of tasks that cannot be scheduled because of no open slot in pool. OBS: a visualizacao pode ser filtrada usando a variavel pool_name no canto superior esquerdo do dashboard.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 22
+      },
+      "id": 7,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": false
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+          },
+          "editorMode": "builder",
+          "expr": "airflow_pool_starving_tasks{pool_name=~\"$pool_name\"}",
+          "legendFormat": "Pool: {{pool_name}}",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Starving Tasks",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+      },
+      "description": "Quantidade de Slots, de uma pool, que estão rodando. OBS: a visualizacao pode ser filtrada usando a variavel pool_name no canto superior esquerdo do dashboard.",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 22
+      },
+      "id": 6,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": false
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+          },
+          "editorMode": "builder",
+          "expr": "airflow_pool_running_slots{pool_name=~\"$pool_name\"}",
+          "legendFormat": "{{pool_name}}",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Pool Running Slots",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+      },
+      "description": "Quanto tempo, em segundos, o Airflow levou para scanear e importar as dags que estão na fila",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 0,
+        "y": 30
+      },
+      "id": 4,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": false
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+          },
+          "editorMode": "builder",
+          "expr": "airflow_dag_processing_total_parse_time",
+          "legendFormat": "DAG Parse Time (s):",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "DAG Parse Time",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+      },
+      "description": "Quantidade de memória, em Terabytes, requisitada pelos jobs spark",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "continuous-GrYlRd"
+          },
+          "custom": {
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "drawStyle": "line",
+            "fillOpacity": 20,
+            "gradientMode": "scheme",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineInterpolation": "smooth",
+            "lineWidth": 3,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 12,
+        "x": 12,
+        "y": 30
+      },
+      "id": 13,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": false
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "9.5.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+          },
+          "editorMode": "builder",
+          "exemplar": false,
+          "expr": "sum by(job) (kube_pod_container_resource_requests{namespace=\"sparkoperator\", resource=\"memory\"}) / 1000000000000",
+          "legendFormat": "Memória Requisitada: ",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Spark Operator - Memory Requested (Tb)",
+      "type": "timeseries"
+    },
+    {
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 39
+      },
+      "id": 24,
+      "panels": [],
+      "title": "Casos Especiais",
+      "type": "row"
+    },
+    {
+      "datasource": {
+        "type": "postgres",
+        "uid": "bafd0e6b-6430-47aa-84ed-c920cd07b882"
+      },
+      "description": "Casos peculiares em que as DAG Runs:\n*  Estão rodando, mas não estão renderizadas no Airflow (nao aparecem na UI).\n* Estão rodando, estão renderizadas no Airflow, mas estão pausadas. \n\nOBS:\n* O campo is_active informa se a DAG está renderizada e visível no Webserver.\n* O campo is_paused informa se a DAG está pausada no Webserver.\n* O campo state informa o estado da DAG Run, neste caso esta running",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 24,
+        "x": 0,
+        "y": 40
+      },
+      "id": 23,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true
+      },
+      "pluginVersion": "9.5.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "postgres",
+            "uid": "bafd0e6b-6430-47aa-84ed-c920cd07b882"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "select \n\td.dag_id,\n\tdr.run_id, \n\td.is_active,\n\td.is_paused,\n\tdr.state,\n\tdr.run_type\nfrom dag d\njoin dag_run dr\n\ton d.dag_id = dr.dag_id\nwhere (d.is_active = true and d.is_paused = true and dr.state = 'running') or (d.is_active = false and d.is_paused = true and dr.state = 'running')",
+          "refId": "A",
+          "sql": {
+            "columns": [
+              {
+                "parameters": [],
+                "type": "function"
+              }
+            ],
+            "groupBy": [
+              {
+                "property": {
+                  "type": "string"
+                },
+                "type": "groupBy"
+              }
+            ],
+            "limit": 50
+          }
+        }
+      ],
+      "title": "DAG Runs Zumbis",
+      "type": "table"
+    }
+  ],
+  "refresh": "",
+  "schemaVersion": 38,
+  "style": "dark",
+  "tags": [],
+  "templating": {
+    "list": [
+      {
+        "current": {
+          "selected": true,
+          "text": [
+            "IWF_riscodb_backtests",
+            "client_dag_pool",
+            "credito_modelos_process",
+            "dataanalytics_process",
+            "dataanalytics_vira_credito",
+            "default_pool",
+            "dimp_tasks",
+            "ingestion-biorc-full",
+            "sf_marketing_cloud_apuracao_unificada_mei",
+            "sf_marketing_cloud_apuracao_unificada_pf",
+            "sf_marketing_cloud_bounce",
+            "sf_marketing_cloud_calculo_mensuracao_campanhas_mei",
+            "sf_marketing_cloud_calculo_mensuracao_campanhas_mei_calculo",
+            "sf_marketing_cloud_calculo_mensuracao_campanhas_pf",
+            "sf_marketing_cloud_calculo_mensuracao_campanhas_pf_calculo",
+            "sf_marketing_cloud_click",
+            "sf_marketing_cloud_job",
+            "sf_marketing_cloud_journey",
+            "sf_marketing_cloud_journey_activity",
+            "sf_marketing_cloud_open",
+            "sf_marketing_cloud_sent",
+            "sf_marketing_cloud_sms_message_tracking",
+            "sf_marketing_cloud_subscribers",
+            "sqlserver-ingestion-acceptance_term-full",
+            "sqlserver-ingestion-acceptance_term-incremental",
+            "sqlserver-ingestion-analytics_db-full",
+            "sqlserver-ingestion-autonomous_income-delta",
+            "sqlserver-ingestion-autonomous_income-incremental",
+            "sqlserver-ingestion-billing-delta",
+            "sqlserver-ingestion-billing-full",
+            "sqlserver-ingestion-billing-incremental",
+            "sqlserver-ingestion-billing_integration-delta",
+            "sqlserver-ingestion-billing_integration-full",
+            "sqlserver-ingestion-billing_integration-incrementa",
+            "sqlserver-ingestion-billing_integration-incremental",
+            "sqlserver-ingestion-billing_negotiator_integration",
+            "sqlserver-ingestion-billing_negotiator_integration-incremental",
+            "sqlserver-ingestion-biorc_webscm-full",
+            "sqlserver-ingestion-bonus-incremental",
+            "sqlserver-ingestion-campaign-full",
+            "sqlserver-ingestion-card-full",
+            "sqlserver-ingestion-card-incremental",
+            "sqlserver-ingestion-card_integration-full",
+            "sqlserver-ingestion-cashback-full",
+            "sqlserver-ingestion-cashback-incremental",
+            "sqlserver-ingestion-ccb_integration-incremental",
+            "sqlserver-ingestion-cdb-full",
+            "sqlserver-ingestion-cdb-incremental",
+            "sqlserver-ingestion-cdb_integration-full",
+            "sqlserver-ingestion-cdb_integration-incremental",
+            "sqlserver-ingestion-cep_correios-full",
+            "sqlserver-ingestion-checking_account_integration-f",
+            "sqlserver-ingestion-checking_account_integration-full",
+            "sqlserver-ingestion-checking_account_integration-i",
+            "sqlserver-ingestion-checking_account_integration-incremental",
+            "sqlserver-ingestion-collateral_credit-full",
+            "sqlserver-ingestion-collateral_credit-incremental",
+            "sqlserver-ingestion-common_data_domain-full",
+            "sqlserver-ingestion-controly-delta",
+            "sqlserver-ingestion-controly-differential",
+            "sqlserver-ingestion-controly-full",
+            "sqlserver-ingestion-controly-incremental",
+            "sqlserver-ingestion-credit_analysis-incremental",
+            "sqlserver-ingestion-credit_bv_integration-full",
+            "sqlserver-ingestion-credit_card_account-full",
+            "sqlserver-ingestion-credit_card_account-incrementa",
+            "sqlserver-ingestion-credit_card_agreement-full",
+            "sqlserver-ingestion-credit_card_agreement-incremen",
+            "sqlserver-ingestion-credit_card_challenge_limit-fu",
+            "sqlserver-ingestion-credit_card_challenge_limit-in",
+            "sqlserver-ingestion-credit_card_consigned-full",
+            "sqlserver-ingestion-credit_card_consigned_integrat",
+            "sqlserver-ingestion-credit_card_limit-full",
+            "sqlserver-ingestion-credit_card_limit-incremental",
+            "sqlserver-ingestion-credit_card_transactions_platf",
+            "sqlserver-ingestion-credit_contract-incremental",
+            "sqlserver-ingestion-customer_care-delta",
+            "sqlserver-ingestion-customer_care-incremental",
+            "sqlserver-ingestion-customer_contact-delta",
+            "sqlserver-ingestion-customer_contact-incremental",
+            "sqlserver-ingestion-customer_face_recognition-incr",
+            "sqlserver-ingestion-customer_notification_manageme",
+            "sqlserver-ingestion-customer_onboarding-delta",
+            "sqlserver-ingestion-customer_onboarding-full",
+            "sqlserver-ingestion-customer_onboarding-incrementa",
+            "sqlserver-ingestion-customer_profile-delta",
+            "sqlserver-ingestion-customer_profile-full",
+            "sqlserver-ingestion-customer_profile-incremental",
+            "sqlserver-ingestion-datacob-delta",
+            "sqlserver-ingestion-datacob-full",
+            "sqlserver-ingestion-datacob-incremental",
+            "sqlserver-ingestion-eligibility-full",
+            "sqlserver-ingestion-eligibility-incremental",
+            "sqlserver-ingestion-fund_transfer-incremental",
+            "sqlserver-ingestion-gamefication-full",
+            "sqlserver-ingestion-gamefication-incremental",
+            "sqlserver-ingestion-hist_loan_offer-incremental",
+            "sqlserver-ingestion-investment-delta",
+            "sqlserver-ingestion-investment-full",
+            "sqlserver-ingestion-investment-incremental",
+            "sqlserver-ingestion-lead_hub_acquisition-delta",
+            "sqlserver-ingestion-lead_hub_acquisition-full",
+            "sqlserver-ingestion-lead_hub_acquisition-increment",
+            "sqlserver-ingestion-loan_integration-incremental",
+            "sqlserver-ingestion-loan_mei-full",
+            "sqlserver-ingestion-loan_payment-full",
+            "sqlserver-ingestion-loan_refinance-full",
+            "sqlserver-ingestion-loan_simulation_history-increm",
+            "sqlserver-ingestion-log-incremental",
+            "sqlserver-ingestion-loyalty_account-full",
+            "sqlserver-ingestion-loyalty_account-incremental",
+            "sqlserver-ingestion-loyalty_transaction-full",
+            "sqlserver-ingestion-loyalty_transaction-incrementa",
+            "sqlserver-ingestion-market-full",
+            "sqlserver-ingestion-market-incremental",
+            "sqlserver-ingestion-meifacil-delta",
+            "sqlserver-ingestion-meifacil-full",
+            "sqlserver-ingestion-meifacil-incremental",
+            "sqlserver-ingestion-mgm_referral-incremental",
+            "sqlserver-ingestion-neondw_bi-delta",
+            "sqlserver-ingestion-neondw_bi-differential",
+            "sqlserver-ingestion-neondw_bi-full",
+            "sqlserver-ingestion-neondw_bi-incremental",
+            "sqlserver-ingestion-neonpottencial-delta",
+            "sqlserver-ingestion-neonpottencial-differential",
+            "sqlserver-ingestion-neonpottencial-full",
+            "sqlserver-ingestion-neonpottencial-incremental",
+            "sqlserver-ingestion-neonpottenciallog-incremental",
+            "sqlserver-ingestion-opbk_access_token-full",
+            "sqlserver-ingestion-opbk_consent_payment-increment",
+            "sqlserver-ingestion-opbk_consent_payment_integrati",
+            "sqlserver-ingestion-opbk_pix_integration-increment",
+            "sqlserver-ingestion-payment-full",
+            "sqlserver-ingestion-payment-incremental",
+            "sqlserver-ingestion-payment_integration-full",
+            "sqlserver-ingestion-payment_integration-incrementa",
+            "sqlserver-ingestion-payment_orchestrator-full",
+            "sqlserver-ingestion-payment_terminal-full",
+            "sqlserver-ingestion-payment_terminal-incremental",
+            "sqlserver-ingestion-payment_terminal_hash-full",
+            "sqlserver-ingestion-person_access-full",
+            "sqlserver-ingestion-person_access-incremental",
+            "sqlserver-ingestion-pix-delta",
+            "sqlserver-ingestion-pix-differential",
+            "sqlserver-ingestion-pix-full",
+            "sqlserver-ingestion-pix-incremental",
+            "sqlserver-ingestion-position_keeping-full",
+            "sqlserver-ingestion-position_keeping-incremental",
+            "sqlserver-ingestion-prepaid_recharge-full",
+            "sqlserver-ingestion-prepaid_recharge-incremental",
+            "sqlserver-ingestion-prepaid_recharge_integration-f",
+            "sqlserver-ingestion-prepaid_recharge_integration-i",
+            "sqlserver-ingestion-product_offer_integration-full",
+            "sqlserver-ingestion-purchase-incremental",
+            "sqlserver-ingestion-purchase_withdrawal_integratio",
+            "sqlserver-ingestion-recurring_payment-full",
+            "sqlserver-ingestion-recurring_payment-incremental",
+            "sqlserver-ingestion-registration_analysis-delta",
+            "sqlserver-ingestion-registration_analysis-full",
+            "sqlserver-ingestion-registration_analysis-incremen",
+            "sqlserver-ingestion-regulatory_compliance-full",
+            "sqlserver-ingestion-reward_point_award_redemption-",
+            "sqlserver-ingestion-reward_point_award_redemption_",
+            "sqlserver-ingestion-riscodb-full",
+            "sqlserver-ingestion-riscodb-incremental",
+            "sqlserver-ingestion-riscodb_historico-full",
+            "sqlserver-ingestion-salary_payroll-delta",
+            "sqlserver-ingestion-salary_payroll-incremental",
+            "sqlserver-ingestion-salary_portability-full",
+            "sqlserver-ingestion-scr_integration-delta",
+            "sqlserver-ingestion-scr_integration-incremental",
+            "sqlserver-ingestion-temp-full",
+            "sqlserver-ingestion-transactions-full",
+            "sqlserver-ingestion-transactions-incremental",
+            "sqlserver-ingestion-wire_transfer-incremental",
+            "sqlserver-ingestion-withdrawal-incremental",
+            "sqoop_job_pool",
+            "tesouraria",
+            "tesouraria_airflow",
+            "transformation-engine-credito",
+            "transformation-engine-default",
+            "transformation-engine-growthvisaocliente",
+            "transformation-engine-quicksight"
+          ],
+          "value": [
+            "IWF_riscodb_backtests",
+            "client_dag_pool",
+            "credito_modelos_process",
+            "dataanalytics_process",
+            "dataanalytics_vira_credito",
+            "default_pool",
+            "dimp_tasks",
+            "ingestion-biorc-full",
+            "sf_marketing_cloud_apuracao_unificada_mei",
+            "sf_marketing_cloud_apuracao_unificada_pf",
+            "sf_marketing_cloud_bounce",
+            "sf_marketing_cloud_calculo_mensuracao_campanhas_mei",
+            "sf_marketing_cloud_calculo_mensuracao_campanhas_mei_calculo",
+            "sf_marketing_cloud_calculo_mensuracao_campanhas_pf",
+            "sf_marketing_cloud_calculo_mensuracao_campanhas_pf_calculo",
+            "sf_marketing_cloud_click",
+            "sf_marketing_cloud_job",
+            "sf_marketing_cloud_journey",
+            "sf_marketing_cloud_journey_activity",
+            "sf_marketing_cloud_open",
+            "sf_marketing_cloud_sent",
+            "sf_marketing_cloud_sms_message_tracking",
+            "sf_marketing_cloud_subscribers",
+            "sqlserver-ingestion-acceptance_term-full",
+            "sqlserver-ingestion-acceptance_term-incremental",
+            "sqlserver-ingestion-analytics_db-full",
+            "sqlserver-ingestion-autonomous_income-delta",
+            "sqlserver-ingestion-autonomous_income-incremental",
+            "sqlserver-ingestion-billing-delta",
+            "sqlserver-ingestion-billing-full",
+            "sqlserver-ingestion-billing-incremental",
+            "sqlserver-ingestion-billing_integration-delta",
+            "sqlserver-ingestion-billing_integration-full",
+            "sqlserver-ingestion-billing_integration-incrementa",
+            "sqlserver-ingestion-billing_integration-incremental",
+            "sqlserver-ingestion-billing_negotiator_integration",
+            "sqlserver-ingestion-billing_negotiator_integration-incremental",
+            "sqlserver-ingestion-biorc_webscm-full",
+            "sqlserver-ingestion-bonus-incremental",
+            "sqlserver-ingestion-campaign-full",
+            "sqlserver-ingestion-card-full",
+            "sqlserver-ingestion-card-incremental",
+            "sqlserver-ingestion-card_integration-full",
+            "sqlserver-ingestion-cashback-full",
+            "sqlserver-ingestion-cashback-incremental",
+            "sqlserver-ingestion-ccb_integration-incremental",
+            "sqlserver-ingestion-cdb-full",
+            "sqlserver-ingestion-cdb-incremental",
+            "sqlserver-ingestion-cdb_integration-full",
+            "sqlserver-ingestion-cdb_integration-incremental",
+            "sqlserver-ingestion-cep_correios-full",
+            "sqlserver-ingestion-checking_account_integration-f",
+            "sqlserver-ingestion-checking_account_integration-full",
+            "sqlserver-ingestion-checking_account_integration-i",
+            "sqlserver-ingestion-checking_account_integration-incremental",
+            "sqlserver-ingestion-collateral_credit-full",
+            "sqlserver-ingestion-collateral_credit-incremental",
+            "sqlserver-ingestion-common_data_domain-full",
+            "sqlserver-ingestion-controly-delta",
+            "sqlserver-ingestion-controly-differential",
+            "sqlserver-ingestion-controly-full",
+            "sqlserver-ingestion-controly-incremental",
+            "sqlserver-ingestion-credit_analysis-incremental",
+            "sqlserver-ingestion-credit_bv_integration-full",
+            "sqlserver-ingestion-credit_card_account-full",
+            "sqlserver-ingestion-credit_card_account-incrementa",
+            "sqlserver-ingestion-credit_card_agreement-full",
+            "sqlserver-ingestion-credit_card_agreement-incremen",
+            "sqlserver-ingestion-credit_card_challenge_limit-fu",
+            "sqlserver-ingestion-credit_card_challenge_limit-in",
+            "sqlserver-ingestion-credit_card_consigned-full",
+            "sqlserver-ingestion-credit_card_consigned_integrat",
+            "sqlserver-ingestion-credit_card_limit-full",
+            "sqlserver-ingestion-credit_card_limit-incremental",
+            "sqlserver-ingestion-credit_card_transactions_platf",
+            "sqlserver-ingestion-credit_contract-incremental",
+            "sqlserver-ingestion-customer_care-delta",
+            "sqlserver-ingestion-customer_care-incremental",
+            "sqlserver-ingestion-customer_contact-delta",
+            "sqlserver-ingestion-customer_contact-incremental",
+            "sqlserver-ingestion-customer_face_recognition-incr",
+            "sqlserver-ingestion-customer_notification_manageme",
+            "sqlserver-ingestion-customer_onboarding-delta",
+            "sqlserver-ingestion-customer_onboarding-full",
+            "sqlserver-ingestion-customer_onboarding-incrementa",
+            "sqlserver-ingestion-customer_profile-delta",
+            "sqlserver-ingestion-customer_profile-full",
+            "sqlserver-ingestion-customer_profile-incremental",
+            "sqlserver-ingestion-datacob-delta",
+            "sqlserver-ingestion-datacob-full",
+            "sqlserver-ingestion-datacob-incremental",
+            "sqlserver-ingestion-eligibility-full",
+            "sqlserver-ingestion-eligibility-incremental",
+            "sqlserver-ingestion-fund_transfer-incremental",
+            "sqlserver-ingestion-gamefication-full",
+            "sqlserver-ingestion-gamefication-incremental",
+            "sqlserver-ingestion-hist_loan_offer-incremental",
+            "sqlserver-ingestion-investment-delta",
+            "sqlserver-ingestion-investment-full",
+            "sqlserver-ingestion-investment-incremental",
+            "sqlserver-ingestion-lead_hub_acquisition-delta",
+            "sqlserver-ingestion-lead_hub_acquisition-full",
+            "sqlserver-ingestion-lead_hub_acquisition-increment",
+            "sqlserver-ingestion-loan_integration-incremental",
+            "sqlserver-ingestion-loan_mei-full",
+            "sqlserver-ingestion-loan_payment-full",
+            "sqlserver-ingestion-loan_refinance-full",
+            "sqlserver-ingestion-loan_simulation_history-increm",
+            "sqlserver-ingestion-log-incremental",
+            "sqlserver-ingestion-loyalty_account-full",
+            "sqlserver-ingestion-loyalty_account-incremental",
+            "sqlserver-ingestion-loyalty_transaction-full",
+            "sqlserver-ingestion-loyalty_transaction-incrementa",
+            "sqlserver-ingestion-market-full",
+            "sqlserver-ingestion-market-incremental",
+            "sqlserver-ingestion-meifacil-delta",
+            "sqlserver-ingestion-meifacil-full",
+            "sqlserver-ingestion-meifacil-incremental",
+            "sqlserver-ingestion-mgm_referral-incremental",
+            "sqlserver-ingestion-neondw_bi-delta",
+            "sqlserver-ingestion-neondw_bi-differential",
+            "sqlserver-ingestion-neondw_bi-full",
+            "sqlserver-ingestion-neondw_bi-incremental",
+            "sqlserver-ingestion-neonpottencial-delta",
+            "sqlserver-ingestion-neonpottencial-differential",
+            "sqlserver-ingestion-neonpottencial-full",
+            "sqlserver-ingestion-neonpottencial-incremental",
+            "sqlserver-ingestion-neonpottenciallog-incremental",
+            "sqlserver-ingestion-opbk_access_token-full",
+            "sqlserver-ingestion-opbk_consent_payment-increment",
+            "sqlserver-ingestion-opbk_consent_payment_integrati",
+            "sqlserver-ingestion-opbk_pix_integration-increment",
+            "sqlserver-ingestion-payment-full",
+            "sqlserver-ingestion-payment-incremental",
+            "sqlserver-ingestion-payment_integration-full",
+            "sqlserver-ingestion-payment_integration-incrementa",
+            "sqlserver-ingestion-payment_orchestrator-full",
+            "sqlserver-ingestion-payment_terminal-full",
+            "sqlserver-ingestion-payment_terminal-incremental",
+            "sqlserver-ingestion-payment_terminal_hash-full",
+            "sqlserver-ingestion-person_access-full",
+            "sqlserver-ingestion-person_access-incremental",
+            "sqlserver-ingestion-pix-delta",
+            "sqlserver-ingestion-pix-differential",
+            "sqlserver-ingestion-pix-full",
+            "sqlserver-ingestion-pix-incremental",
+            "sqlserver-ingestion-position_keeping-full",
+            "sqlserver-ingestion-position_keeping-incremental",
+            "sqlserver-ingestion-prepaid_recharge-full",
+            "sqlserver-ingestion-prepaid_recharge-incremental",
+            "sqlserver-ingestion-prepaid_recharge_integration-f",
+            "sqlserver-ingestion-prepaid_recharge_integration-i",
+            "sqlserver-ingestion-product_offer_integration-full",
+            "sqlserver-ingestion-purchase-incremental",
+            "sqlserver-ingestion-purchase_withdrawal_integratio",
+            "sqlserver-ingestion-recurring_payment-full",
+            "sqlserver-ingestion-recurring_payment-incremental",
+            "sqlserver-ingestion-registration_analysis-delta",
+            "sqlserver-ingestion-registration_analysis-full",
+            "sqlserver-ingestion-registration_analysis-incremen",
+            "sqlserver-ingestion-regulatory_compliance-full",
+            "sqlserver-ingestion-reward_point_award_redemption-",
+            "sqlserver-ingestion-reward_point_award_redemption_",
+            "sqlserver-ingestion-riscodb-full",
+            "sqlserver-ingestion-riscodb-incremental",
+            "sqlserver-ingestion-riscodb_historico-full",
+            "sqlserver-ingestion-salary_payroll-delta",
+            "sqlserver-ingestion-salary_payroll-incremental",
+            "sqlserver-ingestion-salary_portability-full",
+            "sqlserver-ingestion-scr_integration-delta",
+            "sqlserver-ingestion-scr_integration-incremental",
+            "sqlserver-ingestion-temp-full",
+            "sqlserver-ingestion-transactions-full",
+            "sqlserver-ingestion-transactions-incremental",
+            "sqlserver-ingestion-wire_transfer-incremental",
+            "sqlserver-ingestion-withdrawal-incremental",
+            "sqoop_job_pool",
+            "tesouraria",
+            "tesouraria_airflow",
+            "transformation-engine-credito",
+            "transformation-engine-default",
+            "transformation-engine-growthvisaocliente",
+            "transformation-engine-quicksight"
+          ]
+        },
+        "datasource": {
+          "type": "prometheus",
+          "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+        },
+        "definition": "label_values(pool_name)",
+        "hide": 0,
+        "includeAll": false,
+        "label": "",
+        "multi": true,
+        "name": "pool_name",
+        "options": [],
+        "query": {
+          "query": "label_values(pool_name)",
+          "refId": "PrometheusVariableQueryEditor-VariableQuery"
+        },
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "type": "query"
+      }
+    ]
+  },
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "Airflow_Metrics",
+  "uid": "d3921805-a0e8-4ad3-bb8e-60693cf558d3",
+  "version": 38,
+  "weekStart": ""
+}

@@ -1,0 +1,2170 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": 71,
+  "links": [],
+  "liveNow": false,
+  "panels": [
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 3,
+        "x": 0,
+        "y": 0
+      },
+      "id": 10,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "pluginVersion": "9.5.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+          },
+          "editorMode": "code",
+          "expr": "sum(kube_pod_info{pod=~\".*$trinoCluster.*worker.*\"})",
+          "legendFormat": "__auto",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Active Workers",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "continuous-GrYlRd"
+          },
+          "decimals": 0,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "decbytes"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 3,
+        "w": 9,
+        "x": 3,
+        "y": 0
+      },
+      "id": 11,
+      "options": {
+        "displayMode": "lcd",
+        "minVizHeight": 10,
+        "minVizWidth": 0,
+        "orientation": "horizontal",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showUnfilled": true,
+        "valueMode": "color"
+      },
+      "pluginVersion": "9.5.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+          },
+          "editorMode": "code",
+          "expr": "trino_memory_clustermemorypool_totaldistributedbytes{instance=~\".*$trinoCluster.*\"}",
+          "hide": false,
+          "legendFormat": "__auto",
+          "range": true,
+          "refId": "B"
+        }
+      ],
+      "title": "Total Memory",
+      "type": "bargauge"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [],
+          "max": 100,
+          "min": 0,
+          "thresholds": {
+            "mode": "percentage",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 70
+              },
+              {
+                "color": "red",
+                "value": 90
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 4,
+        "x": 12,
+        "y": 0
+      },
+      "id": 1,
+      "options": {
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showThresholdLabels": false,
+        "showThresholdMarkers": true
+      },
+      "pluginVersion": "9.5.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+          },
+          "editorMode": "code",
+          "expr": "trino_execution_querymanager_runningqueries{instance=~\".*$trinoCluster.*\"}",
+          "hide": false,
+          "legendFormat": "__auto",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Running Queries",
+      "type": "gauge"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [],
+          "max": 400,
+          "min": 0,
+          "thresholds": {
+            "mode": "percentage",
+            "steps": [
+              {
+                "color": "orange",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 4,
+        "x": 16,
+        "y": 0
+      },
+      "id": 2,
+      "options": {
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showThresholdLabels": false,
+        "showThresholdMarkers": true
+      },
+      "pluginVersion": "9.5.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+          },
+          "editorMode": "code",
+          "expr": "trino_execution_querymanager_queuedqueries{instance=~\".*$trinoCluster.*\"}",
+          "hide": false,
+          "legendFormat": "__auto",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Queued Queries",
+      "type": "gauge"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 0,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 4,
+        "x": 20,
+        "y": 0
+      },
+      "id": 5,
+      "options": {
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showThresholdLabels": false,
+        "showThresholdMarkers": false
+      },
+      "pluginVersion": "9.5.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+          },
+          "editorMode": "code",
+          "expr": "trino_execution_querymanager_failedqueries_fifteenminute_count{instance=~\".*$trinoCluster.*\"}",
+          "hide": false,
+          "legendFormat": "__auto",
+          "range": true,
+          "refId": "B"
+        }
+      ],
+      "title": "Failed Queries (Last 15min)",
+      "type": "gauge"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "continuous-GrYlRd"
+          },
+          "decimals": 0,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "decbytes"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 3,
+        "w": 9,
+        "x": 3,
+        "y": 3
+      },
+      "id": 12,
+      "options": {
+        "displayMode": "lcd",
+        "minVizHeight": 10,
+        "minVizWidth": 0,
+        "orientation": "horizontal",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showUnfilled": true,
+        "valueMode": "color"
+      },
+      "pluginVersion": "9.5.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+          },
+          "editorMode": "code",
+          "expr": "trino_memory_clustermemorypool_reserveddistributedbytes{instance=~\".*$trinoCluster.*\"}",
+          "hide": false,
+          "legendFormat": "__auto",
+          "range": true,
+          "refId": "B"
+        }
+      ],
+      "title": "Reserved Memory",
+      "type": "bargauge"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "continuous-RdYlGr"
+          },
+          "decimals": 0,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "decbytes"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 3,
+        "w": 9,
+        "x": 3,
+        "y": 6
+      },
+      "id": 13,
+      "options": {
+        "displayMode": "lcd",
+        "minVizHeight": 10,
+        "minVizWidth": 0,
+        "orientation": "horizontal",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "showUnfilled": true,
+        "valueMode": "color"
+      },
+      "pluginVersion": "9.5.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+          },
+          "editorMode": "code",
+          "expr": "trino_memory_clustermemorypool_freedistributedbytes{instance=~\".*$trinoCluster.*\"}",
+          "hide": false,
+          "legendFormat": "__auto",
+          "range": true,
+          "refId": "B"
+        }
+      ],
+      "title": "Free Memory",
+      "type": "bargauge"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "decimals": 0,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "decbytes"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 9
+      },
+      "id": 19,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "9.5.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+          },
+          "editorMode": "code",
+          "expr": "trino_memory_clustermemorypool_freedistributedbytes{instance=~\".*$trinoCluster.*\"}",
+          "hide": false,
+          "legendFormat": "Free",
+          "range": true,
+          "refId": "C"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+          },
+          "editorMode": "code",
+          "expr": "trino_memory_clustermemorypool_reserveddistributedbytes{instance=~\".*$trinoCluster.*\"}",
+          "hide": false,
+          "legendFormat": "Reserved",
+          "range": true,
+          "refId": "D"
+        }
+      ],
+      "title": "Reserved Memory x Free Memory",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 9
+      },
+      "id": 3,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": false
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+          },
+          "editorMode": "code",
+          "expr": "trino_execution_querymanager_runningqueries{instance=~\".*$trinoCluster.*\"}",
+          "hide": false,
+          "legendFormat": "__auto",
+          "range": true,
+          "refId": "B"
+        }
+      ],
+      "title": "Running Queries",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "decimals": 0,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 17
+      },
+      "id": 9,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+          },
+          "editorMode": "code",
+          "expr": "trino_execution_querymanager_completedqueries_oneminute_count{instance=~\".*$trinoCluster.*\"}",
+          "hide": false,
+          "legendFormat": "Completed",
+          "range": true,
+          "refId": "D"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+          },
+          "editorMode": "code",
+          "expr": "trino_execution_querymanager_submittedqueries_oneminute_count{instance=~\".*$trinoCluster.*\"}",
+          "hide": false,
+          "legendFormat": "Submitted",
+          "range": true,
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+          },
+          "editorMode": "code",
+          "expr": "trino_execution_querymanager_startedqueries_oneminute_count{instance=~\".*$trinoCluster.*\"}",
+          "hide": false,
+          "legendFormat": "Started",
+          "range": true,
+          "refId": "E"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+          },
+          "editorMode": "code",
+          "expr": "trino_execution_querymanager_abandonedqueries_oneminute_count{instance=~\".*$trinoCluster.*\"}",
+          "hide": false,
+          "legendFormat": "Abandoned",
+          "range": true,
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+          },
+          "editorMode": "code",
+          "expr": "trino_execution_querymanager_canceledqueries_oneminute_count{instance=~\".*$trinoCluster.*\"}",
+          "hide": false,
+          "legendFormat": "Canceled",
+          "range": true,
+          "refId": "C"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+          },
+          "editorMode": "code",
+          "expr": "trino_execution_querymanager_failedqueries_oneminute_count{instance=~\".*$trinoCluster.*\"}",
+          "hide": false,
+          "legendFormat": "Failed",
+          "range": true,
+          "refId": "F"
+        }
+      ],
+      "title": "Query status",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 17
+      },
+      "id": 4,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": false
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+          },
+          "editorMode": "code",
+          "expr": "trino_execution_querymanager_queuedqueries{instance=~\".*$trinoCluster.*\"}",
+          "hide": false,
+          "legendFormat": "__auto",
+          "range": true,
+          "refId": "B"
+        }
+      ],
+      "title": "Queued Queries",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineInterpolation": "linear",
+            "lineStyle": {
+              "fill": "solid"
+            },
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "decimals": 0,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 25
+      },
+      "id": 8,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "timezone": [
+          "America/Sao_Paulo"
+        ],
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+          },
+          "editorMode": "code",
+          "exemplar": false,
+          "expr": "trino_execution_querymanager_failedqueries_oneminute_count{instance=~\".*$trinoCluster.*\"}",
+          "format": "time_series",
+          "hide": false,
+          "instant": false,
+          "legendFormat": "Total",
+          "range": true,
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+          },
+          "editorMode": "code",
+          "expr": "trino_execution_querymanager_externalfailures_oneminute_count{instance=~\".*$trinoCluster.*\"}",
+          "format": "time_series",
+          "hide": false,
+          "legendFormat": "External",
+          "range": true,
+          "refId": "D"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+          },
+          "editorMode": "code",
+          "expr": "trino_execution_querymanager_internalfailures_oneminute_count{instance=~\".*$trinoCluster.*\"}",
+          "hide": false,
+          "legendFormat": "Internal",
+          "range": true,
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+          },
+          "editorMode": "code",
+          "expr": "trino_execution_querymanager_usererrorfailures_oneminute_count{instance=~\".*$trinoCluster.*\"}",
+          "hide": false,
+          "legendFormat": "User",
+          "range": true,
+          "refId": "E"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+          },
+          "editorMode": "code",
+          "expr": "trino_execution_querymanager_insufficientresourcesfailures_oneminute_count{instance=~\".*$trinoCluster.*\"}",
+          "hide": false,
+          "legendFormat": "Insufficient Resources",
+          "range": true,
+          "refId": "C"
+        }
+      ],
+      "title": "Failed Queries (last min)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "decimals": 0,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red"
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 25
+      },
+      "id": 6,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "9.5.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+          },
+          "editorMode": "code",
+          "expr": "trino_execution_querymanager_failedqueries_oneminute_count{instance=~\".*$trinoCluster.*\"}",
+          "hide": false,
+          "legendFormat": "__auto",
+          "range": true,
+          "refId": "B"
+        }
+      ],
+      "title": "Failed Queries",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "percentage",
+            "steps": [
+              {
+                "color": "green"
+              },
+              {
+                "color": "#EAB839",
+                "value": 30
+              }
+            ]
+          },
+          "unit": "percentunit"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 33
+      },
+      "id": 24,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "pluginVersion": "9.5.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+          },
+          "editorMode": "code",
+          "expr": "1 - (trino_execution_querymanager_insufficientresourcesfailures_totalcount{instance=~\".*$trinoCluster.*\"} + trino_execution_querymanager_internalfailures_totalcount{instance=~\".*$trinoCluster.*\"} + trino_execution_querymanager_externalfailures_totalcount{instance=~\".*$trinoCluster.*\"}) / (trino_execution_querymanager_insufficientresourcesfailures_totalcount{instance=~\".*$trinoCluster.*\"} + trino_execution_querymanager_internalfailures_totalcount{instance=~\".*$trinoCluster.*\"} + trino_execution_querymanager_externalfailures_totalcount{instance=~\".*$trinoCluster.*\"} + trino_execution_querymanager_completedqueries_totalcount{instance=~\".*$trinoCluster.*\"}) ",
+          "hide": false,
+          "legendFormat": "insufficient_resources",
+          "range": true,
+          "refId": "B"
+        }
+      ],
+      "title": "Success Rate",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "continuous-GrYlRd"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "ms"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 6,
+        "x": 12,
+        "y": 33
+      },
+      "id": 16,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "pluginVersion": "9.5.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+          },
+          "editorMode": "code",
+          "expr": "max_over_time(trino_execution_querymanager_executiontime_oneminute_max{instance=~\".*$trinoCluster.*\"}[2h])",
+          "hide": false,
+          "legendFormat": "__auto",
+          "range": true,
+          "refId": "B"
+        }
+      ],
+      "title": "Query Execution Time (last 2h)",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "continuous-GrYlRd"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "ms"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 6,
+        "x": 18,
+        "y": 33
+      },
+      "id": 17,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "pluginVersion": "9.5.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+          },
+          "editorMode": "code",
+          "expr": "max_over_time(trino_execution_querymanager_executiontime_oneminute_max{instance=~\".*$trinoCluster.*\"}[30m])",
+          "hide": false,
+          "legendFormat": "__auto",
+          "range": true,
+          "refId": "B"
+        }
+      ],
+      "title": "Query Execution Time (last 30m)",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "percentunit"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 24,
+        "x": 0,
+        "y": 41
+      },
+      "id": 23,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+          },
+          "editorMode": "code",
+          "expr": "trino_execution_querymanager_insufficientresourcesfailures_totalcount{instance=~\".*$trinoCluster.*\"} / (trino_execution_querymanager_insufficientresourcesfailures_totalcount{instance=~\".*$trinoCluster.*\"} + trino_execution_querymanager_internalfailures_totalcount{instance=~\".*$trinoCluster.*\"} + trino_execution_querymanager_externalfailures_totalcount{instance=~\".*$trinoCluster.*\"} + trino_execution_querymanager_completedqueries_totalcount{instance=~\".*$trinoCluster.*\"})",
+          "hide": false,
+          "legendFormat": "insufficient_resources",
+          "range": true,
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+          },
+          "editorMode": "code",
+          "expr": "trino_execution_querymanager_internalfailures_totalcount{instance=~\".*$trinoCluster.*\"} / (trino_execution_querymanager_insufficientresourcesfailures_totalcount{instance=~\".*$trinoCluster.*\"} + trino_execution_querymanager_internalfailures_totalcount{instance=~\".*$trinoCluster.*\"} + trino_execution_querymanager_externalfailures_totalcount{instance=~\".*$trinoCluster.*\"} + trino_execution_querymanager_completedqueries_totalcount{instance=~\".*$trinoCluster.*\"})",
+          "hide": false,
+          "legendFormat": "internal_failure",
+          "range": true,
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+          },
+          "editorMode": "code",
+          "expr": "trino_execution_querymanager_externalfailures_totalcount{instance=~\".*$trinoCluster.*\"} / (trino_execution_querymanager_insufficientresourcesfailures_totalcount{instance=~\".*$trinoCluster.*\"} + trino_execution_querymanager_internalfailures_totalcount{instance=~\".*$trinoCluster.*\"} + trino_execution_querymanager_externalfailures_totalcount{instance=~\".*$trinoCluster.*\"} + trino_execution_querymanager_completedqueries_totalcount{instance=~\".*$trinoCluster.*\"})",
+          "hide": false,
+          "legendFormat": "external_failure",
+          "range": true,
+          "refId": "C"
+        }
+      ],
+      "title": "Error rate",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "drawStyle": "line",
+            "fillOpacity": 0,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "ms"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 50
+      },
+      "id": 22,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": false
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+          },
+          "editorMode": "code",
+          "expr": "trino_execution_querymanager_executiontime_oneminute_max{instance=~\".*$trinoCluster.*\"}",
+          "hide": false,
+          "legendFormat": "__auto",
+          "range": true,
+          "refId": "B"
+        }
+      ],
+      "title": "Execution time",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "ms"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 58
+      },
+      "id": 18,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "pluginVersion": "9.5.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+          },
+          "editorMode": "code",
+          "expr": "max_over_time(trino_execution_querymanager_queuedtime_oneminute_max{instance=~\".*$trinoCluster.*\"}[1h])",
+          "hide": false,
+          "legendFormat": "__auto",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "Max Queued Time (Last 1h)",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "datasource",
+        "uid": "-- Mixed --"
+      },
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "max": 100,
+          "min": 0,
+          "thresholds": {
+            "mode": "percentage",
+            "steps": [
+              {
+                "color": "red"
+              },
+              {
+                "color": "yellow",
+                "value": 85
+              },
+              {
+                "color": "green",
+                "value": 97
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 12,
+        "y": 58
+      },
+      "id": 20,
+      "options": {
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [],
+          "fields": "/^success_rate_percentage$/",
+          "values": false
+        },
+        "showThresholdLabels": false,
+        "showThresholdMarkers": true,
+        "text": {}
+      },
+      "pluginVersion": "9.5.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "ca2b99e4-de10-4f70-a138-6de251dbfcd7"
+          },
+          "format": 1,
+          "rawSQL": "SELECT\n    COALESCE(SUM(CASE WHEN state = 'FINISHED' THEN 1 ELSE 0 END), 0) AS FINISHED,\n    COALESCE(SUM(CASE WHEN state = 'FAILED' THEN 1 ELSE 0 END), 0) as FAILED\nFROM\n    hive.data_platform.logs_trino_queries\nWHERE $__timeFilter(start) \n    AND (errortype != 'USER_ERROR' OR errortype IS NULL) \n    AND host = (\n        SELECT \n            CASE \n                WHEN '$trinoCluster' = 'trino-adhoc' THEN 'trino.de.in.devneon.com.br'\n                WHEN '$trinoCluster' = 'trino-pipeline' THEN 'trino-pipeline.de.in.devneon.com.br'\n                WHEN '$trinoCluster' = 'trino-core-entity' THEN 'trino-core-entity.de.in.devneon.com.br'\n                WHEN '$trinoCluster' = 'trino-code-yellow' THEN 'trino-code-yellow.de.in.devneon.com.br'\n                ELSE '$trinoCluster'\n            END AS new_variable\n    )",
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "b3985c45-3a35-4eaf-9791-0b470059842d"
+          },
+          "format": 1,
+          "hide": false,
+          "rawSQL": "SELECT\n    COALESCE(SUM(CASE WHEN state = 'FINISHED' THEN 1 ELSE 0 END), 0) AS FINISHED,\n    COALESCE(SUM(CASE WHEN state = 'FAILED' THEN 1 ELSE 0 END), 0) as FAILED\nFROM\n    system.runtime.queries\nWHERE $__timeFilter(started) \n    AND (error_type != 'USER_ERROR' OR error_type IS NULL) \n    AND '$trinoCluster' = 'trino-adhoc'",
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "ca2b99e4-de10-4f70-a138-6de251dbfcd7"
+          },
+          "format": 1,
+          "hide": false,
+          "rawSQL": "SELECT\n    COALESCE(SUM(CASE WHEN state = 'FINISHED' THEN 1 ELSE 0 END), 0) AS FINISHED,\n    COALESCE(SUM(CASE WHEN state = 'FAILED' THEN 1 ELSE 0 END), 0) as FAILED\nFROM\n    system.runtime.queries\nWHERE $__timeFilter(started) \n    AND (error_type != 'USER_ERROR' OR error_type IS NULL) \n    AND '$trinoCluster' = 'trino-pipeline'",
+          "refId": "C"
+        },
+        {
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "cecc25ef-eb09-44f0-96a3-2cd777726ef9"
+          },
+          "format": 1,
+          "hide": false,
+          "rawSQL": "SELECT\n    COALESCE(SUM(CASE WHEN state = 'FINISHED' THEN 1 ELSE 0 END), 0) AS FINISHED,\n    COALESCE(SUM(CASE WHEN state = 'FAILED' THEN 1 ELSE 0 END), 0) as FAILED\nFROM\n    system.runtime.queries\nWHERE $__timeFilter(started) \n    AND (error_type != 'USER_ERROR' OR error_type IS NULL) \n    AND '$trinoCluster' = 'trino-core-entity'",
+          "refId": "D"
+        },
+        {
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "f90d6d7a-1c3a-4dbd-a14f-bf42c6d71449"
+          },
+          "format": 1,
+          "hide": false,
+          "rawSQL": "SELECT\n    COALESCE(SUM(CASE WHEN state = 'FINISHED' THEN 1 ELSE 0 END), 0) AS FINISHED,\n    COALESCE(SUM(CASE WHEN state = 'FAILED' THEN 1 ELSE 0 END), 0) as FAILED\nFROM\n    system.runtime.queries\nWHERE $__timeFilter(started) \n    AND (error_type != 'USER_ERROR' OR error_type IS NULL) \n    AND '$trinoCluster' = 'trino-code-yellow'",
+          "refId": "E"
+        }
+      ],
+      "title": "% Success Rate",
+      "transformations": [
+        {
+          "id": "calculateField",
+          "options": {
+            "alias": "AUX",
+            "mode": "index",
+            "reduce": {
+              "reducer": "sum"
+            },
+            "replaceFields": false
+          }
+        },
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "groupBy",
+          "options": {
+            "fields": {
+              "AUX": {
+                "aggregations": [],
+                "operation": "groupby"
+              },
+              "FAILED": {
+                "aggregations": [
+                  "sum"
+                ],
+                "operation": "aggregate"
+              },
+              "FINISHED": {
+                "aggregations": [
+                  "sum"
+                ],
+                "operation": "aggregate"
+              }
+            }
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "alias": "TOTAL",
+            "binary": {
+              "left": "FINISHED (sum)",
+              "reducer": "sum",
+              "right": "FAILED (sum)"
+            },
+            "mode": "binary",
+            "reduce": {
+              "reducer": "sum"
+            }
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "alias": "success_rate",
+            "binary": {
+              "left": "FINISHED (sum)",
+              "operator": "/",
+              "reducer": "sum",
+              "right": "TOTAL"
+            },
+            "mode": "binary",
+            "reduce": {
+              "reducer": "sum"
+            }
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "alias": "success_rate_percentage",
+            "binary": {
+              "left": "success_rate",
+              "operator": "*",
+              "reducer": "sum",
+              "right": "100"
+            },
+            "mode": "binary",
+            "reduce": {
+              "reducer": "sum"
+            },
+            "replaceFields": true
+          }
+        }
+      ],
+      "type": "gauge"
+    },
+    {
+      "datasource": {
+        "type": "datasource",
+        "uid": "-- Mixed --"
+      },
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "FINISHED"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "green",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "FAILED"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "red",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "TOTAL"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "#b4b4b4",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 4,
+        "x": 20,
+        "y": 58
+      },
+      "id": 21,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "horizontal",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": true
+        },
+        "text": {},
+        "textMode": "auto"
+      },
+      "pluginVersion": "9.5.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "ca2b99e4-de10-4f70-a138-6de251dbfcd7"
+          },
+          "format": 1,
+          "rawSQL": "SELECT\n    COALESCE(SUM(CASE WHEN state = 'FINISHED' THEN 1 ELSE 0 END), 0) AS FINISHED,\n    COALESCE(SUM(CASE WHEN state = 'FAILED' THEN 1 ELSE 0 END), 0) as FAILED\nFROM\n    hive.data_platform.logs_trino_queries\nWHERE $__timeFilter(start) \n    AND (errortype != 'USER_ERROR' OR errortype IS NULL) \n    AND host = (\n        SELECT \n            CASE \n                WHEN '$trinoCluster' = 'trino-adhoc' THEN 'trino.de.in.devneon.com.br'\n                WHEN '$trinoCluster' = 'trino-pipeline' THEN 'trino-pipeline.de.in.devneon.com.br'\n                WHEN '$trinoCluster' = 'trino-core-entity' THEN 'trino-core-entity.de.in.devneon.com.br'\n                WHEN '$trinoCluster' = 'trino-code-yellow' THEN 'trino-code-yellow.de.in.devneon.com.br'\n                ELSE '$trinoCluster'\n            END AS new_variable\n    )",
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "b3985c45-3a35-4eaf-9791-0b470059842d"
+          },
+          "format": 0,
+          "hide": false,
+          "rawSQL": "SELECT\n    COALESCE(SUM(CASE WHEN state = 'FINISHED' THEN 1 ELSE 0 END), 0) AS FINISHED,\n    COALESCE(SUM(CASE WHEN state = 'FAILED' THEN 1 ELSE 0 END), 0) as FAILED\nFROM\n    system.runtime.queries\nWHERE $__timeFilter(started) \n    AND (error_type != 'USER_ERROR' OR error_type IS NULL) \n    AND '$trinoCluster' = 'trino-adhoc'",
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "ca2b99e4-de10-4f70-a138-6de251dbfcd7"
+          },
+          "format": 0,
+          "hide": false,
+          "rawSQL": "SELECT\n    COALESCE(SUM(CASE WHEN state = 'FINISHED' THEN 1 ELSE 0 END), 0) AS FINISHED,\n    COALESCE(SUM(CASE WHEN state = 'FAILED' THEN 1 ELSE 0 END), 0) as FAILED\nFROM\n    system.runtime.queries\nWHERE $__timeFilter(started) \n    AND (error_type != 'USER_ERROR' OR error_type IS NULL) \n    AND '$trinoCluster' = 'trino-pipeline'",
+          "refId": "C"
+        },
+        {
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "cecc25ef-eb09-44f0-96a3-2cd777726ef9"
+          },
+          "format": 0,
+          "hide": false,
+          "rawSQL": "SELECT\n    COALESCE(SUM(CASE WHEN state = 'FINISHED' THEN 1 ELSE 0 END), 0) AS FINISHED,\n    COALESCE(SUM(CASE WHEN state = 'FAILED' THEN 1 ELSE 0 END), 0) as FAILED\nFROM\n    system.runtime.queries\nWHERE $__timeFilter(started) \n    AND (error_type != 'USER_ERROR' OR error_type IS NULL) \n    AND '$trinoCluster' = 'trino-core-entity'",
+          "refId": "D"
+        },
+        {
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "f90d6d7a-1c3a-4dbd-a14f-bf42c6d71449"
+          },
+          "format": 0,
+          "hide": false,
+          "rawSQL": "SELECT\n    COALESCE(SUM(CASE WHEN state = 'FINISHED' THEN 1 ELSE 0 END), 0) AS FINISHED,\n    COALESCE(SUM(CASE WHEN state = 'FAILED' THEN 1 ELSE 0 END), 0) as FAILED\nFROM\n    system.runtime.queries\nWHERE $__timeFilter(started) \n    AND (error_type != 'USER_ERROR' OR error_type IS NULL) \n    AND '$trinoCluster' = 'trino-code-yellow'",
+          "refId": "E"
+        }
+      ],
+      "title": "Queries",
+      "transformations": [
+        {
+          "id": "calculateField",
+          "options": {
+            "alias": "AUX",
+            "mode": "index",
+            "reduce": {
+              "reducer": "sum"
+            }
+          }
+        },
+        {
+          "id": "merge",
+          "options": {}
+        },
+        {
+          "id": "groupBy",
+          "options": {
+            "fields": {
+              "AUX": {
+                "aggregations": [],
+                "operation": "groupby"
+              },
+              "FAILED": {
+                "aggregations": [
+                  "sum"
+                ],
+                "operation": "aggregate"
+              },
+              "FINISHED": {
+                "aggregations": [
+                  "sum"
+                ],
+                "operation": "aggregate"
+              },
+              "Row": {
+                "aggregations": [],
+                "operation": "groupby"
+              }
+            }
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "alias": "TOTAL",
+            "mode": "reduceRow",
+            "reduce": {
+              "reducer": "sum"
+            },
+            "replaceFields": false
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "AUX": true
+            },
+            "indexByName": {},
+            "renameByName": {
+              "FAILED (sum)": "FAILED",
+              "FINISHED (sum)": "FINISHED",
+              "TOTAL": "TOTAL"
+            }
+          }
+        }
+      ],
+      "type": "stat"
+    }
+  ],
+  "refresh": "",
+  "schemaVersion": 38,
+  "style": "dark",
+  "tags": [],
+  "templating": {
+    "list": [
+      {
+        "current": {
+          "selected": false,
+          "text": "trino-adhoc",
+          "value": "trino-adhoc"
+        },
+        "datasource": {
+          "type": "prometheus",
+          "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+        },
+        "definition": "label_values(trino_execution_querymanager_runningqueries,instance)",
+        "hide": 0,
+        "includeAll": false,
+        "multi": false,
+        "name": "trinoCluster",
+        "options": [],
+        "query": {
+          "query": "label_values(trino_execution_querymanager_runningqueries,instance)",
+          "refId": "PrometheusVariableQueryEditor-VariableQuery"
+        },
+        "refresh": 1,
+        "regex": "/^([^.]*)\\./",
+        "skipUrlSync": false,
+        "sort": 1,
+        "type": "query"
+      },
+      {
+        "current": {
+          "selected": false,
+          "text": "trino-adhoc.trino-clusters.svc.cluster.local:5557",
+          "value": "trino-adhoc.trino-clusters.svc.cluster.local:5557"
+        },
+        "datasource": {
+          "type": "prometheus",
+          "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+        },
+        "definition": "label_values(trino_execution_querymanager_runningqueries,instance)",
+        "hide": 2,
+        "includeAll": false,
+        "multi": false,
+        "name": "instance",
+        "options": [],
+        "query": {
+          "query": "label_values(trino_execution_querymanager_runningqueries,instance)",
+          "refId": "PrometheusVariableQueryEditor-VariableQuery"
+        },
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 1,
+        "type": "query"
+      },
+      {
+        "current": {
+          "selected": false,
+          "text": "trino-clusters",
+          "value": "trino-clusters"
+        },
+        "datasource": {
+          "type": "prometheus",
+          "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+        },
+        "definition": "label_values(trino_execution_querymanager_runningqueries,instance)",
+        "hide": 2,
+        "includeAll": false,
+        "multi": false,
+        "name": "namespace",
+        "options": [],
+        "query": {
+          "query": "label_values(trino_execution_querymanager_runningqueries,instance)",
+          "refId": "PrometheusVariableQueryEditor-VariableQuery"
+        },
+        "refresh": 1,
+        "regex": "/^[^.]*\\.([^.]*)\\./",
+        "skipUrlSync": false,
+        "sort": 1,
+        "type": "query"
+      },
+      {
+        "current": {
+          "selected": false,
+          "text": "trino-adhoc",
+          "value": "trino-adhoc"
+        },
+        "datasource": {
+          "type": "prometheus",
+          "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+        },
+        "definition": "label_values(trino_execution_querymanager_runningqueries,instance)",
+        "hide": 2,
+        "includeAll": false,
+        "multi": false,
+        "name": "pod",
+        "options": [],
+        "query": {
+          "query": "label_values(trino_execution_querymanager_runningqueries,instance)",
+          "refId": "PrometheusVariableQueryEditor-VariableQuery"
+        },
+        "refresh": 1,
+        "regex": "/^([^.]*)\\./",
+        "skipUrlSync": false,
+        "sort": 1,
+        "type": "query"
+      }
+    ]
+  },
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "Trino Clusters",
+  "uid": "e65a996d-e788-4433-8ea4-8435472dc8a6",
+  "version": 59,
+  "weekStart": ""
+}

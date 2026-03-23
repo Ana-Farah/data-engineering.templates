@@ -1,0 +1,424 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": 111,
+  "links": [],
+  "liveNow": false,
+  "panels": [
+    {
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "id": 7,
+      "panels": [],
+      "title": "Trino Success Rate",
+      "type": "row"
+    },
+    {
+      "datasource": {
+        "type": "datasource",
+        "uid": "-- Mixed --"
+      },
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            }
+          },
+          "mappings": []
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 1
+      },
+      "id": 2,
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true,
+          "values": []
+        },
+        "pieType": "pie",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/^success_rate_percentage$/",
+          "values": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "pluginVersion": "9.5.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "ca2b99e4-de10-4f70-a138-6de251dbfcd7"
+          },
+          "format": 1,
+          "hide": false,
+          "rawSQL": "WITH combined_tables AS (\n    SELECT\n        \"user\",\n        state,\n        started\n    FROM\n        system.runtime.queries\n    WHERE $__timeFilter(started)\n    UNION ALL\n    SELECT\n        \"user\",\n        state,\n        \"start\" as started\n    FROM\n        hive.data_platform.logs_trino_queries\n    WHERE $__timeFilter(\"start\")\n)\nSELECT\n    \"user\",\n    SUM(CASE WHEN state = 'FINISHED' THEN 1 ELSE 0 END) AS finished_count,\n    SUM(CASE WHEN state = 'FAILED' THEN 1 ELSE 0 END) AS failed_count,\n    CASE\n        WHEN (SUM(CASE WHEN state = 'FINISHED' THEN 1 ELSE 0 END) + SUM(CASE WHEN state = 'FAILED' THEN 1 ELSE 0 END)) = 0\n        THEN NULL\n        ELSE CAST(\n            (SUM(CASE WHEN state = 'FINISHED' THEN 1 ELSE 0 END) * 100.0) /\n            (SUM(CASE WHEN state = 'FINISHED' THEN 1 ELSE 0 END) + SUM(CASE WHEN state = 'FAILED' THEN 1 ELSE 0 END))\n        AS INTEGER)\n    END AS success_rate_percentage\nFROM\n    combined_tables\nWHERE $__timeFilter(started)\nGROUP BY\n    \"user\"\nORDER BY\n    success_rate_percentage ASC",
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "b3985c45-3a35-4eaf-9791-0b470059842d"
+          },
+          "format": 1,
+          "hide": false,
+          "rawSQL": "SELECT\n    \"user\",\n    SUM(CASE WHEN state = 'FINISHED' THEN 1 ELSE 0 END) AS finished_count,\n    SUM(CASE WHEN state = 'FAILED' THEN 1 ELSE 0 END) AS failed_count,\n    CASE\n        WHEN (SUM(CASE WHEN state = 'FINISHED' THEN 1 ELSE 0 END) + SUM(CASE WHEN state = 'FAILED' THEN 1 ELSE 0 END)) = 0\n        THEN NULL\n        ELSE CAST(\n            (SUM(CASE WHEN state = 'FINISHED' THEN 1 ELSE 0 END) * 100.0) /\n            (SUM(CASE WHEN state = 'FINISHED' THEN 1 ELSE 0 END) + SUM(CASE WHEN state = 'FAILED' THEN 1 ELSE 0 END))\n        AS INTEGER)\n    END AS success_rate_percentage\nFROM\n    system.runtime.queries\nWHERE $__timeFilter(started)\nGROUP BY\n    \"user\"\nORDER BY\n    success_rate_percentage ASC\n",
+          "refId": "B"
+        }
+      ],
+      "title": "[Trino AdHoc e Pipeline] Taxa de sucesso por usuário",
+      "transformations": [
+        {
+          "id": "merge",
+          "options": {}
+        }
+      ],
+      "type": "piechart"
+    },
+    {
+      "datasource": {
+        "type": "datasource",
+        "uid": "-- Mixed --"
+      },
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 1
+      },
+      "id": 5,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true
+      },
+      "pluginVersion": "9.5.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "ca2b99e4-de10-4f70-a138-6de251dbfcd7"
+          },
+          "format": 1,
+          "hide": false,
+          "rawSQL": "WITH combined_tables AS (\n    SELECT\n        \"user\",\n        state,\n        started\n    FROM\n        system.runtime.queries\n    WHERE $__timeFilter(started)\n    UNION ALL\n    SELECT\n        \"user\",\n        state,\n        \"start\" as started\n    FROM\n        hive.data_platform.logs_trino_queries\n    WHERE $__timeFilter(\"start\")\n)\nSELECT\n    \"user\",\n    SUM(CASE WHEN state = 'FINISHED' THEN 1 ELSE 0 END) AS finished_count,\n    SUM(CASE WHEN state = 'FAILED' THEN 1 ELSE 0 END) AS failed_count,\n    CASE\n        WHEN (SUM(CASE WHEN state = 'FINISHED' THEN 1 ELSE 0 END) + SUM(CASE WHEN state = 'FAILED' THEN 1 ELSE 0 END)) = 0\n        THEN NULL\n        ELSE\n            (SUM(CASE WHEN state = 'FINISHED' THEN 1 ELSE 0 END) * 100.0) /\n            (SUM(CASE WHEN state = 'FINISHED' THEN 1 ELSE 0 END) + SUM(CASE WHEN state = 'FAILED' THEN 1 ELSE 0 END))\n    END AS success_rate_percentage\nFROM\n    combined_tables\nWHERE $__timeFilter(started)\nGROUP BY\n    \"user\"\nORDER BY\n    success_rate_percentage ASC",
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "b3985c45-3a35-4eaf-9791-0b470059842d"
+          },
+          "format": 1,
+          "hide": false,
+          "rawSQL": "SELECT\n    \"user\",\n    SUM(CASE WHEN state = 'FINISHED' THEN 1 ELSE 0 END) AS finished_count,\n    SUM(CASE WHEN state = 'FAILED' THEN 1 ELSE 0 END) AS failed_count,\n    CASE\n        WHEN (SUM(CASE WHEN state = 'FINISHED' THEN 1 ELSE 0 END) + SUM(CASE WHEN state = 'FAILED' THEN 1 ELSE 0 END)) = 0\n        THEN NULL\n        ELSE\n            (SUM(CASE WHEN state = 'FINISHED' THEN 1 ELSE 0 END) * 100.0) /\n            (SUM(CASE WHEN state = 'FINISHED' THEN 1 ELSE 0 END) + SUM(CASE WHEN state = 'FAILED' THEN 1 ELSE 0 END))\n    END AS success_rate_percentage\nFROM\n    system.runtime.queries\nWHERE $__timeFilter(started)\nGROUP BY\n    \"user\"\nORDER BY\n    success_rate_percentage ASC\n",
+          "refId": "B"
+        }
+      ],
+      "title": "[Trino AdHoc e Pipeline] Taxa de sucesso por usuário (TABLE)",
+      "transformations": [
+        {
+          "id": "merge",
+          "options": {}
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+      },
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "max": 100,
+          "min": 0,
+          "thresholds": {
+            "mode": "percentage",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "yellow",
+                "value": 85
+              },
+              {
+                "color": "green",
+                "value": 97
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 0,
+        "y": 9
+      },
+      "id": 6,
+      "options": {
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [],
+          "fields": "",
+          "values": false
+        },
+        "showThresholdLabels": false,
+        "showThresholdMarkers": true,
+        "text": {}
+      },
+      "pluginVersion": "9.5.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "da43a173-d9f9-48d6-85e0-5f27bf3146c5"
+          },
+          "editorMode": "code",
+          "expr": "100 - ((trino_execution_querymanager_insufficientresourcesfailures_totalcount{instance=~\".*$trinoCluster.*\"} + trino_execution_querymanager_internalfailures_totalcount{instance=~\".*$trinoCluster.*\"} + trino_execution_querymanager_externalfailures_totalcount{instance=~\".*$trinoCluster.*\"}) / (trino_execution_querymanager_insufficientresourcesfailures_totalcount{instance=~\".*$trinoCluster.*\"} + trino_execution_querymanager_internalfailures_totalcount{instance=~\".*$trinoCluster.*\"} + trino_execution_querymanager_externalfailures_totalcount{instance=~\".*$trinoCluster.*\"} + trino_execution_querymanager_completedqueries_totalcount{instance=~\".*$trinoCluster.*\"}) * 100)",
+          "legendFormat": "__auto",
+          "range": true,
+          "refId": "A"
+        }
+      ],
+      "title": "% Success Rate (with prometheus)",
+      "transformations": [],
+      "type": "gauge"
+    },
+    {
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "ca2b99e4-de10-4f70-a138-6de251dbfcd7"
+      },
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "FINISHED"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "green",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "FAILED"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "red",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 4,
+        "x": 8,
+        "y": 9
+      },
+      "id": 8,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "horizontal",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/.*/",
+          "values": false
+        },
+        "text": {},
+        "textMode": "auto"
+      },
+      "pluginVersion": "9.5.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "ca2b99e4-de10-4f70-a138-6de251dbfcd7"
+          },
+          "format": 1,
+          "rawSQL": "SELECT\n    COALESCE(SUM(CASE WHEN state = 'FINISHED' THEN 1 ELSE 0 END), 0) AS FINISHED,\n    COALESCE(SUM(CASE WHEN state = 'FAILED' THEN 1 ELSE 0 END), 0) AS FAILED\nFROM\n    hive.data_platform.logs_trino_queries\nWHERE $__timeFilter(start) \n    AND (errortype != 'USER_ERROR' OR errortype IS NULL) \n    AND host = (\n        SELECT \n            CASE \n                WHEN '$trinoCluster' = 'trino-adhoc' THEN 'trino.de.in.devneon.com.br'\n                WHEN '$trinoCluster' = 'trino-pipeline' THEN 'trino-pipeline.de.in.devneon.com.br'\n                WHEN '$trinoCluster' = 'trino-core-entity' THEN 'trino-core-entity.de.in.devneon.com.br'\n                WHEN '$trinoCluster' = 'trino-code-yellow' THEN 'trino-code-yellow.de.in.devneon.com.br'\n                ELSE '$trinoCluster'\n            END AS new_variable\n    )",
+          "refId": "A"
+        }
+      ],
+      "type": "stat"
+    }
+  ],
+  "refresh": "",
+  "schemaVersion": 38,
+  "style": "dark",
+  "tags": [],
+  "templating": {
+    "list": [
+      {
+        "current": {
+          "selected": true,
+          "text": "trino-pipeline",
+          "value": "trino-pipeline"
+        },
+        "hide": 1,
+        "includeAll": false,
+        "label": "trinoCluster",
+        "multi": false,
+        "name": "trinoCluster",
+        "options": [
+          {
+            "selected": false,
+            "text": "trino-adhoc",
+            "value": "trino-adhoc"
+          },
+          {
+            "selected": true,
+            "text": "trino-pipeline",
+            "value": "trino-pipeline"
+          },
+          {
+            "selected": false,
+            "text": "trino-core-entity",
+            "value": "trino-core-entity"
+          },
+          {
+            "selected": false,
+            "text": "trino-code-yellow",
+            "value": "trino-code-yellow"
+          }
+        ],
+        "query": "trino-adhoc, trino-pipeline, trino-core-entity, trino-code-yellow",
+        "queryValue": "",
+        "skipUrlSync": false,
+        "type": "custom"
+      }
+    ]
+  },
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "Trino Success Rate",
+  "uid": "c145bc53-e975-4afa-925b-28757da3471e",
+  "version": 40,
+  "weekStart": ""
+}

@@ -1,0 +1,85 @@
+version: '3.7'
+
+services:
+  elasticsearch:
+    image: elasticsearch:7.12.1
+    container_name: elasticsearch
+    hostname: elasticsearch.example.com
+    networks:
+      - app-net
+    ports:
+      - "9200:9200"
+      - "9300:9300"
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      ES_JAVA_OPTS: -Xms500m -Xmx500m
+    volumes:
+    - ./ranger_elasticsearch_data:/usr/share/elasticsearch/data
+
+  trino:
+    # image: trinodb/trino:436
+    build: ./trino
+    hostname: localhost-trino
+    # user: root
+    container_name: localhost-trino
+    # entrypoint: /root/docker-entrypoint.sh
+    networks:
+      - app-net
+    environment:
+      - TRINO_CATALOGS_DIR=/etc/trino/catalog
+    volumes:
+      # - ./trino:/root/
+      - ./trino-config:/etc/trino
+    ports:
+      - 8080:8080
+
+  hive-server:
+    image: apache/hive:4.0.0
+    container_name: hive-server
+    ports:
+      - "10000:10000"
+      - "10002:10002"
+    networks:
+      - app-net
+    environment:
+      - SERVICE_NAME=hiveserver2
+      - SERVICE_OPTS=-Dhive.metastore.uris=thrift://hive-metastore:9083
+  
+  ranger-zk:
+    image: apache/ranger-zk:2.4.0
+    container_name: ranger-zk
+    hostname: ranger-zk.example.com
+    networks:
+      - app-net
+    ports:
+      - "2181:2181"
+
+  ranger-db:
+    image: apache/ranger-db:2.4.0
+    container_name: ranger-db
+    hostname: ranger-db.example.com
+    networks:
+      - app-net
+    ports:
+      - "5432:5432"
+
+  ranger:
+    image: apache/ranger:2.4.0
+    container_name: ranger
+    hostname: ranger.example.com
+    networks:
+      - app-net
+    environment:
+      - RANGER_VERSION=2.4.0
+      - RANGER_DB_TYPE=postgres
+    ports:
+      - "6080:6080"
+    depends_on:
+      - ranger-zk
+      - ranger-db
+    command: /home/ranger/scripts/ranger.sh
+
+networks:
+  app-net:
+    driver: bridge

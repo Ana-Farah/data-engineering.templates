@@ -1,0 +1,4576 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-alejandro-20coll-20oliver
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'alejandro-20coll-20oliver'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-alejandro-20coll-20oliver
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-alexandre-20correa-20alves
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'alexandre-20correa-20alves'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-alexandre-20correa-20alves
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-ana-20beatriz-20rodrigues-20de-20andrade-20graca
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'ana-20beatriz-20rodrigues-20de-20andrade-20graca'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-ana-20beatriz-20rodrigues-20de-20andrade-20graca
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-ana-20carolina-20fernandes-20dos-20reis
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'ana-20carolina-20fernandes-20dos-20reis'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-ana-20carolina-20fernandes-20dos-20reis
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-ana-20lucia-20andrade
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'ana-20lucia-20andrade'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-ana-20lucia-20andrade
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-ana-20paula-20sandes-20de-20souza
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'ana-20paula-20sandes-20de-20souza'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-ana-20paula-20sandes-20de-20souza
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-andre-20vieira-20santos-20silva
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'andre-20vieira-20santos-20silva'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-andre-20vieira-20santos-20silva
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-andreza-20cardoso-20pimenta
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'andreza-20cardoso-20pimenta'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-andreza-20cardoso-20pimenta
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-arnaldo-20carlos-20lucas
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'arnaldo-20carlos-20lucas'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-arnaldo-20carlos-20lucas
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-aroldo-20jose-20costa
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'aroldo-20jose-20costa'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-aroldo-20jose-20costa
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-bruno-20antunes-20ribeiro-20cruz
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'bruno-20antunes-20ribeiro-20cruz'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-bruno-20antunes-20ribeiro-20cruz
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-bruno-20de-20sousa-20rocha
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'bruno-20de-20sousa-20rocha'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-bruno-20de-20sousa-20rocha
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-bruno-20mesquita-20de-20arruda
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'bruno-20mesquita-20de-20arruda'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-bruno-20mesquita-20de-20arruda
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-bruno-20rocha
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'bruno-20rocha'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-bruno-20rocha
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-carlos-20augusto-20goncalves-20stankevicius
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'carlos-20augusto-20goncalves-20stankevicius'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-carlos-20augusto-20goncalves-20stankevicius
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-carlos-20vendramini
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'carlos-20vendramini'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-carlos-20vendramini
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-claudio-20gervasio-20de-20lisboa
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'claudio-20gervasio-20de-20lisboa'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-claudio-20gervasio-20de-20lisboa
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-cleverson-20felipe-20gryczak-20de-20lima
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'cleverson-20felipe-20gryczak-20de-20lima'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-cleverson-20felipe-20gryczak-20de-20lima
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-daniel-20matte-20freitas
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'daniel-20matte-20freitas'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-daniel-20matte-20freitas
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-daniel-20murata
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'daniel-20murata'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-daniel-20murata
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-denner-20rychard-20bocardi-20dos-20santos
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'denner-20rychard-20bocardi-20dos-20santos'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-denner-20rychard-20bocardi-20dos-20santos
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-diego-20maciel-20geronimo
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'diego-20maciel-20geronimo'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-diego-20maciel-20geronimo
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-diego-20mendes-20monteiro-20do-20nascimento
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'diego-20mendes-20monteiro-20do-20nascimento'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-diego-20mendes-20monteiro-20do-20nascimento
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-edimar-20cardoso
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'edimar-20cardoso'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-edimar-20cardoso
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-everaldo-20jose-20da-20silva-20junior
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'everaldo-20jose-20da-20silva-20junior'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-everaldo-20jose-20da-20silva-20junior
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-ezequias-20pereira-20de-20souza
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'ezequias-20pereira-20de-20souza'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-ezequias-20pereira-20de-20souza
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-fabiano-20sousa-20gomes-20dos-20santos
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'fabiano-20sousa-20gomes-20dos-20santos'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-fabiano-20sousa-20gomes-20dos-20santos
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-fabio-20araujo-20dos-20santos
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'fabio-20araujo-20dos-20santos'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-fabio-20araujo-20dos-20santos
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-fabio-20augusto-20da-20costa-20alves
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'fabio-20augusto-20da-20costa-20alves'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-fabio-20augusto-20da-20costa-20alves
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-fernanda-20correa-20da-20costa
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'fernanda-20correa-20da-20costa'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-fernanda-20correa-20da-20costa
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-fernanda-20paulino-20leite
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'fernanda-20paulino-20leite'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-fernanda-20paulino-20leite
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-fernando-20dias-20da-20costa
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'fernando-20dias-20da-20costa'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-fernando-20dias-20da-20costa
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-gabriel-20mello-20silva
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'gabriel-20mello-20silva'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-gabriel-20mello-20silva
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-gabriela-20montosa-20nunes
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'gabriela-20montosa-20nunes'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-gabriela-20montosa-20nunes
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-giancarlo-20lester-20pelaez-20arancibia
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'giancarlo-20lester-20pelaez-20arancibia'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-giancarlo-20lester-20pelaez-20arancibia
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-giseli-20rodrigues-20da-20costa
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'giseli-20rodrigues-20da-20costa'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-giseli-20rodrigues-20da-20costa
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-gleice-20juli-20santos
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'gleice-20juli-20santos'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-gleice-20juli-20santos
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-guilherme-20juan-20ortiz-20brejeiro
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'guilherme-20juan-20ortiz-20brejeiro'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-guilherme-20juan-20ortiz-20brejeiro
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-guilherme-20machado-20nobile
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'guilherme-20machado-20nobile'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-guilherme-20machado-20nobile
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-helena-20cristina-20souto-20fonseca
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'helena-20cristina-20souto-20fonseca'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-helena-20cristina-20souto-20fonseca
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-iran-20barros-20nunes-20filho
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'iran-20barros-20nunes-20filho'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-iran-20barros-20nunes-20filho
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-jeferson-20de-20lara
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'jeferson-20de-20lara'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-jeferson-20de-20lara
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-joao-20victor-20laitano-20coelho-20silva
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'joao-20victor-20laitano-20coelho-20silva'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-joao-20victor-20laitano-20coelho-20silva
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-juliana-20mayumi-20kinoshita
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'juliana-20mayumi-20kinoshita'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-juliana-20mayumi-20kinoshita
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-juliano-20monteiro-20mendes
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'juliano-20monteiro-20mendes'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-juliano-20monteiro-20mendes
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-karine-20de-20oliveira-20santos
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'karine-20de-20oliveira-20santos'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-karine-20de-20oliveira-20santos
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-kauan-20de-20jesus-20sacramento
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'kauan-20de-20jesus-20sacramento'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-kauan-20de-20jesus-20sacramento
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-laryssa-20biroli-20pereira-20da-20silva
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'laryssa-20biroli-20pereira-20da-20silva'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-laryssa-20biroli-20pereira-20da-20silva
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-leandro-20ribeiro-20calixto
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'leandro-20ribeiro-20calixto'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-leandro-20ribeiro-20calixto
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-leonardo-20de-20almeida-20barbosa
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'leonardo-20de-20almeida-20barbosa'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-leonardo-20de-20almeida-20barbosa
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-leonardo-20patrocinio-20dos-20reis
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'leonardo-20patrocinio-20dos-20reis'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-leonardo-20patrocinio-20dos-20reis
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-litchi-20sun-20zulato
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'litchi-20sun-20zulato'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-litchi-20sun-20zulato
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-lucas-20da-20cunha-20botto-20castellan
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'lucas-20da-20cunha-20botto-20castellan'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-lucas-20da-20cunha-20botto-20castellan
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-lucas-20mendes-20santos
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'lucas-20mendes-20santos'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-lucas-20mendes-20santos
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-luciano-20luiz-20fenich-20filho
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'luciano-20luiz-20fenich-20filho'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-luciano-20luiz-20fenich-20filho
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-luiza-20satiko-20ivanaga-20marinho
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'luiza-20satiko-20ivanaga-20marinho'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-luiza-20satiko-20ivanaga-20marinho
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-maila-20zorzan-20dos-20santos
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'maila-20zorzan-20dos-20santos'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-maila-20zorzan-20dos-20santos
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-manoel-20carlos-20gomes
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'manoel-20carlos-20gomes'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-manoel-20carlos-20gomes
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-marcel-20simonelli-20manzotti
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'marcel-20simonelli-20manzotti'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-marcel-20simonelli-20manzotti
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-maycon-20da-20silva-20leal
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'maycon-20da-20silva-20leal'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-maycon-20da-20silva-20leal
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-michele-20lima-20de-20andrade
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'michele-20lima-20de-20andrade'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-michele-20lima-20de-20andrade
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-milene-20andressa-20mondek
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'milene-20andressa-20mondek'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-milene-20andressa-20mondek
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-milton-20fideles-20da-20silva
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'milton-20fideles-20da-20silva'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-milton-20fideles-20da-20silva
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-monique-20souza-20santos
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'monique-20souza-20santos'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-monique-20souza-20santos
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-murillo-20almeida-20dos-20santos-20torres
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'murillo-20almeida-20dos-20santos-20torres'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-murillo-20almeida-20dos-20santos-20torres
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-natalia-20cezaro-20tyminski
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'natalia-20cezaro-20tyminski'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-natalia-20cezaro-20tyminski
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-nathalia-20laudano
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'nathalia-20laudano'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-nathalia-20laudano
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-newton-20koodi-20terada-20horimouti
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'newton-20koodi-20terada-20horimouti'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-newton-20koodi-20terada-20horimouti
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-nicolas-20silva-20pereira-20reboucas-20carvalho
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'nicolas-20silva-20pereira-20reboucas-20carvalho'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-nicolas-20silva-20pereira-20reboucas-20carvalho
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-nilson-20jorge-20da-20cunha-20neto
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'nilson-20jorge-20da-20cunha-20neto'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-nilson-20jorge-20da-20cunha-20neto
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-paulo-20cavalcanti-20pessoa
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'paulo-20cavalcanti-20pessoa'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-paulo-20cavalcanti-20pessoa
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-paulo-20henrique-20luz-20de-20oliveira
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'paulo-20henrique-20luz-20de-20oliveira'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-paulo-20henrique-20luz-20de-20oliveira
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-pedro-20candido-20do-20nascimento-20filho
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'pedro-20candido-20do-20nascimento-20filho'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-pedro-20candido-20do-20nascimento-20filho
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-philippe-20quadros-20santos
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'philippe-20quadros-20santos'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-philippe-20quadros-20santos
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-rafael-20da-20ponte-20barbosa
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'rafael-20da-20ponte-20barbosa'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-rafael-20da-20ponte-20barbosa
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-rafael-20estreich-20sparremberger
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'rafael-20estreich-20sparremberger'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-rafael-20estreich-20sparremberger
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-rafael-20martins-20buck-20de-20godoy
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'rafael-20martins-20buck-20de-20godoy'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-rafael-20martins-20buck-20de-20godoy
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-raphael-20garcia
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'raphael-20garcia'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-raphael-20garcia
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-ricardo-20augusto-20fernandes-20junior
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'ricardo-20augusto-20fernandes-20junior'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-ricardo-20augusto-20fernandes-20junior
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-richard-20egidio-20batista-20da-20silva
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'richard-20egidio-20batista-20da-20silva'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-richard-20egidio-20batista-20da-20silva
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-roberta-20gomes-20da-20silva-20sena
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'roberta-20gomes-20da-20silva-20sena'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-roberta-20gomes-20da-20silva-20sena
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-rodolfo-20luiz-20dos-20santos-20barbosa
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'rodolfo-20luiz-20dos-20santos-20barbosa'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-rodolfo-20luiz-20dos-20santos-20barbosa
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-rodrigo-20etore-20evangelista-20ponzetto
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'rodrigo-20etore-20evangelista-20ponzetto'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-rodrigo-20etore-20evangelista-20ponzetto
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-rony-20nelson-20da-20silva
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'rony-20nelson-20da-20silva'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-rony-20nelson-20da-20silva
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-rosemary-20inacio-20de-20andrade
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'rosemary-20inacio-20de-20andrade'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-rosemary-20inacio-20de-20andrade
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-sara-20selis-20nery-20soares
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'sara-20selis-20nery-20soares'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-sara-20selis-20nery-20soares
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-sebastiao-20monteiro-20de-20jesus-20junior
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'sebastiao-20monteiro-20de-20jesus-20junior'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-sebastiao-20monteiro-20de-20jesus-20junior
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-sergio-20henrique-20capelari-20zaccarelli
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'sergio-20henrique-20capelari-20zaccarelli'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-sergio-20henrique-20capelari-20zaccarelli
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-sergio-20tadeu-20paiva-20campos
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'sergio-20tadeu-20paiva-20campos'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-sergio-20tadeu-20paiva-20campos
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-silmara-20oliveira-20cavalcante
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'silmara-20oliveira-20cavalcante'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-silmara-20oliveira-20cavalcante
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-simone-20rodrigues-20wiltenburg-20sales
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'simone-20rodrigues-20wiltenburg-20sales'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-simone-20rodrigues-20wiltenburg-20sales
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-sofia-20vieira-20queiroz-20de-20almeida
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'sofia-20vieira-20queiroz-20de-20almeida'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-sofia-20vieira-20queiroz-20de-20almeida
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-stephanie-20fernandes-20scortecci
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'stephanie-20fernandes-20scortecci'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-stephanie-20fernandes-20scortecci
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-taina-20meneses-20de-20lima
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'taina-20meneses-20de-20lima'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-taina-20meneses-20de-20lima
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-thalyta-20maria-20peres-20genaro-20vilas-20boas
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'thalyta-20maria-20peres-20genaro-20vilas-20boas'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-thalyta-20maria-20peres-20genaro-20vilas-20boas
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-vanessa-20soares-20calandriello
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'vanessa-20soares-20calandriello'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-vanessa-20soares-20calandriello
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-victor-20aleff-20pontes-20dos-20santos-20nascimento
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'victor-20aleff-20pontes-20dos-20santos-20nascimento'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-victor-20aleff-20pontes-20dos-20santos-20nascimento
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-virginia-20jannalyth-20zapata-20la-20rosa
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'virginia-20jannalyth-20zapata-20la-20rosa'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-virginia-20jannalyth-20zapata-20la-20rosa
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-vitor-20santana
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'vitor-20santana'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-vitor-20santana
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-wagner-20leao-20costa-20filho
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'wagner-20leao-20costa-20filho'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-wagner-20leao-20costa-20filho
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-wellington-20viana-20da-20silva
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'wellington-20viana-20da-20silva'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-wellington-20viana-20da-20silva
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-yaming-20lin
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'yaming-20lin'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-yaming-20lin
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-yuri-20oliveira
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'yuri-20oliveira'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-yuri-20oliveira
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-yves-20junqueira
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: 'yves-20junqueira'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-yves-20junqueira
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a
+---

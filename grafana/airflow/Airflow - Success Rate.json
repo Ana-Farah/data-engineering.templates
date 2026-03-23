@@ -1,0 +1,1874 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "description": "Monitoramento - Execuções Airflow",
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": 84,
+  "links": [],
+  "liveNow": false,
+  "panels": [
+    {
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "id": 18,
+      "panels": [],
+      "title": "Status Execuções Airflow",
+      "type": "row"
+    },
+    {
+      "datasource": {
+        "type": "postgres",
+        "uid": "ce75a52b-ceff-4aa5-ac17-b6bc54cf24b6"
+      },
+      "description": "Percentual de sucesso de execução das DAGs",
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [],
+          "max": 1,
+          "min": 0,
+          "thresholds": {
+            "mode": "percentage",
+            "steps": [
+              {
+                "color": "dark-red",
+                "value": null
+              },
+              {
+                "color": "#EAB839",
+                "value": 80
+              },
+              {
+                "color": "dark-green",
+                "value": 97
+              }
+            ]
+          },
+          "unit": "percentunit"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 11,
+        "x": 7,
+        "y": 1
+      },
+      "id": 17,
+      "options": {
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "max"
+          ],
+          "fields": "/^success$/",
+          "values": true
+        },
+        "showThresholdLabels": false,
+        "showThresholdMarkers": true
+      },
+      "pluginVersion": "9.5.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "postgres",
+            "uid": "ce75a52b-ceff-4aa5-ac17-b6bc54cf24b6"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "group": [],
+          "metricColumn": "none",
+          "rawQuery": true,
+          "rawSql": "Select (count(ti.state) FILTER (WHERE ti.state = 'success')*1.0)/(Case When count(ti.state) = 0 Then 1 Else count(ti.state) End )*1.0 as Success \nfrom task_instance ti\ninner join dag_run dr\non ti.dag_id = dr.dag_id and ti.run_id = dr.run_id \nwhere ti.queued_dttm  >= now() -  interval '6 month'\n--where $__timeFilter(ti.queued_dttm)",
+          "refId": "A",
+          "select": [
+            [
+              {
+                "params": [
+                  "duration"
+                ],
+                "type": "column"
+              }
+            ]
+          ],
+          "sql": {
+            "columns": [
+              {
+                "parameters": [],
+                "type": "function"
+              }
+            ],
+            "groupBy": [
+              {
+                "property": {
+                  "type": "string"
+                },
+                "type": "groupBy"
+              }
+            ],
+            "limit": 50
+          },
+          "table": "task_instance",
+          "timeColumn": "execution_date",
+          "timeColumnType": "timestamp",
+          "where": [
+            {
+              "name": "$__timeFilter",
+              "params": [],
+              "type": "macro"
+            }
+          ]
+        }
+      ],
+      "title": "% Success Rate (M-6)",
+      "type": "gauge"
+    },
+    {
+      "datasource": {
+        "type": "postgres",
+        "uid": "ce75a52b-ceff-4aa5-ac17-b6bc54cf24b6"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            }
+          },
+          "links": [
+            {
+              "targetBlank": true,
+              "title": "",
+              "url": "https://airflow.de.in.devneon.com.br/dags/${__data.fields.dag}/graph"
+            }
+          ],
+          "mappings": [
+            {
+              "options": {
+                "1": {
+                  "color": "dark-green",
+                  "index": 0,
+                  "text": "SUCCESS"
+                },
+                "1.01": {
+                  "color": "semi-dark-yellow",
+                  "index": 1,
+                  "text": "NOT EXECUTED TODAY"
+                },
+                "1.02": {
+                  "color": "green",
+                  "index": 2,
+                  "text": "RUNNING"
+                },
+                "1.03": {
+                  "color": "red",
+                  "index": 3,
+                  "text": "FAILED"
+                }
+              },
+              "type": "value"
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 0,
+        "y": 8
+      },
+      "id": 11,
+      "options": {
+        "displayLabels": [],
+        "legend": {
+          "displayMode": "list",
+          "placement": "right",
+          "showLegend": false,
+          "values": []
+        },
+        "pieType": "donut",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "limit": 100,
+          "values": true
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "9.5.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "postgres",
+            "uid": "ce75a52b-ceff-4aa5-ac17-b6bc54cf24b6"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "with max_execution as (\n\tselect dag_id, execution_date, state, start_date, end_date, row_number() over(partition by dag_id order by start_date desc) RN \n\tFROM public.dag_run \n\twhere \n\t\t--dag_id in ('de_para_documento', 'IDI_Neonpottencial_TabelasL', 'IDF_Card_Dbo', 'IDI_Credit_Card_Transactions_Platform_Dbo', 'IDF_NeonPottencial_dbo', 'IDI_Card_Dbo', 'consiga_imdcdcemp_funcao_ingestion', 'IDD_Neonpottencial_Processamento', 'IDI_prepaid_recharge_dbo', 'singulare_fidc_estoque_v4', 'IDF_Billing_Dbo', 'IDI_credit_card_limit_dbo', 'IDI_Payment_Dbo', 'IDI_Pix_SqlServer', 'IDF_credit_card_account', 'IDF_credit_card_invoice', 'IDF_Transactions', 'IDD_Neonpottencial_PaymentSlipInfo', 'IDI_Neonpottencial_TabelasF', 'IDI_transactions_dbo', 'IDF_Neonpottencial_Processamento', 'biorc_sinqia_SFINANCEEM_tables_em', 'IDI_credit_card_account', 'IDI_CDB_SqlServer', 'IDI_purchase_dbo', 'IDD_Neonpottencial_TabelasP', 'IDF_LineOrder_Dbo', 'biorc_sinqia_SFINANCE_CD_tables_cl', 'IDI_Neonpottencial_TabelasC', 'singulare_fidc_liquidados_baixados_v4', 'IDF_Neonpottencial', 'singulare_fidc_aquisicoes_v4', 'IDI_Neonpottencial_Processamento')\n\t\t--and \n\t\tstart_date is not null\n)\nselect \n\tme.dag_id as DAG,\n\tcase\n\t\t-- numeros quebrados para que o tamanho do grafico nao fique tão diferente para cada caso\n\t\twhen me.state = 'success' and date(me.start_date) = current_date then 1.00  -- Rodou hoje\n\t\twhen date(me.start_date) != current_date then 1.01  -- Nao rodou hoje\n\t\twhen me.state = 'running' then 1.02  -- Rodando\n\t\telse 1.03  -- Falha\n\tend as state\nfrom max_execution me\njoin dag d\n\ton me.dag_id = d.dag_id \nwhere me.RN = 1 and d.is_active is true and d.is_paused is False",
+          "refId": "A",
+          "sql": {
+            "columns": [
+              {
+                "parameters": [],
+                "type": "function"
+              }
+            ],
+            "groupBy": [
+              {
+                "property": {
+                  "type": "string"
+                },
+                "type": "groupBy"
+              }
+            ],
+            "limit": 50
+          }
+        }
+      ],
+      "title": "Status das Execuções",
+      "type": "piechart"
+    },
+    {
+      "datasource": {
+        "type": "postgres",
+        "uid": "ce75a52b-ceff-4aa5-ac17-b6bc54cf24b6"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            }
+          },
+          "links": [
+            {
+              "targetBlank": true,
+              "title": "",
+              "url": "https://airflow.de.in.devneon.com.br/dags/${__data.fields.dag}/graph"
+            }
+          ],
+          "mappings": [
+            {
+              "options": {
+                "1": {
+                  "color": "dark-green",
+                  "index": 0,
+                  "text": "SUCCESS"
+                },
+                "1.01": {
+                  "color": "semi-dark-yellow",
+                  "index": 1,
+                  "text": "NOT EXECUTED TODAY"
+                },
+                "1.02": {
+                  "color": "green",
+                  "index": 2,
+                  "text": "RUNNING"
+                },
+                "1.03": {
+                  "color": "red",
+                  "index": 3,
+                  "text": "FAILED"
+                }
+              },
+              "type": "value"
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 8,
+        "y": 8
+      },
+      "id": 9,
+      "options": {
+        "displayLabels": [],
+        "legend": {
+          "displayMode": "list",
+          "placement": "right",
+          "showLegend": false,
+          "values": []
+        },
+        "pieType": "donut",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "limit": 97,
+          "values": true
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "9.5.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "postgres",
+            "uid": "ce75a52b-ceff-4aa5-ac17-b6bc54cf24b6"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "with max_execution as (\n\tselect dag_id, execution_date, state, start_date, end_date, row_number() over(partition by dag_id order by start_date desc) RN \n\tFROM public.dag_run \n\twhere \n\t\tdag_id like '%operacoes_diarias%' \n\t\tor dag_id like '%dimension_client%' \n\t\tor dag_id like '%account_balance%'\n\t\tor dag_id like ' creditocontratocliente'\n\t\tor dag_id like 'IDI_NeonDWBI_Staging'\n\t\tor dag_id like 'IDD_neondwbi_staging'\n\t\tand dag_id not like '%_dev%'\n\t\t--and dag_id not like '%_monitoring%' \n\t\t--and dag_id != 'transformation__core_entity_data_quality_dataset'\n\t\tand start_date is not null\n)\nselect \n\tme.dag_id as DAG,\n\tcase\n\t\t-- numeros quebrados para que o tamanho do grafico nao fique tão diferente para cada caso\n\t\twhen me.state = 'success' and date(me.start_date) = current_date then 1.00  -- Rodou hoje\n\t\twhen date(me.start_date) != current_date then 1.01  -- Nao rodou hoje\n\t\twhen me.state = 'running' then 1.02  -- Rodando\n\t\telse 1.03  -- Falha\n\tend as state\nfrom max_execution me\njoin dag d\n\ton me.dag_id = d.dag_id \nwhere me.RN = 1 and d.is_active is true and d.is_paused is False",
+          "refId": "A",
+          "sql": {
+            "columns": [
+              {
+                "parameters": [],
+                "type": "function"
+              }
+            ],
+            "groupBy": [
+              {
+                "property": {
+                  "type": "string"
+                },
+                "type": "groupBy"
+              }
+            ],
+            "limit": 50
+          }
+        }
+      ],
+      "title": "Status das Execuções - Legacy",
+      "type": "piechart"
+    },
+    {
+      "datasource": {
+        "type": "postgres",
+        "uid": "ce75a52b-ceff-4aa5-ac17-b6bc54cf24b6"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            }
+          },
+          "links": [
+            {
+              "targetBlank": true,
+              "title": "",
+              "url": "https://airflow.de.in.devneon.com.br/dags/${__data.fields.dag}/graph"
+            }
+          ],
+          "mappings": [
+            {
+              "options": {
+                "1": {
+                  "color": "dark-green",
+                  "index": 0,
+                  "text": "SUCCESS"
+                },
+                "1.01": {
+                  "color": "semi-dark-yellow",
+                  "index": 1,
+                  "text": "NOT EXECUTED TODAY"
+                },
+                "1.02": {
+                  "color": "green",
+                  "index": 2,
+                  "text": "RUNNING"
+                },
+                "1.03": {
+                  "color": "red",
+                  "index": 3,
+                  "text": "FAILED"
+                }
+              },
+              "type": "value"
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 16,
+        "y": 8
+      },
+      "id": 13,
+      "options": {
+        "displayLabels": [],
+        "legend": {
+          "displayMode": "list",
+          "placement": "right",
+          "showLegend": false,
+          "values": []
+        },
+        "pieType": "donut",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "limit": 100,
+          "values": true
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "9.5.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "postgres",
+            "uid": "ce75a52b-ceff-4aa5-ac17-b6bc54cf24b6"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "with max_execution as (\n\tselect dag_id, execution_date, state, start_date, end_date, row_number() over(partition by dag_id order by start_date desc) RN \n\tFROM public.dag_run \n\twhere \n\t\t--dag_id in 'IDF_Billing_Dbo','IDF_Card_Dbo','IDF_Neonpottencial_Processamento','IDI_CreditAnalysis_SQLServer','IDI_collateral_analysis_mongodb','IDI_credit_analysis','controly_ingestions_differential','controly_ingestions_full_a_to_c','controly_ingestions_full_t_parcelamentofatura','controly_ingestions_incremental','controly_ingestions_sensitive_data','feedzai_ingestion','sf_marketing_cloud_journey','sf_marketing_cloud_journey_activity ','sf_marketing_cloud_sent','transformation__core_entity_monitoring')\n\t\tdag_id in ('account_balance')\n\t\tand start_date is not null\n)\nselect \n\tme.dag_id as DAG,\n\tcase\n\t\t-- numeros quebrados para que o tamanho do grafico nao fique tão diferente para cada caso\n\t\twhen me.state = 'success' and date(me.start_date) = current_date then 1.00  -- Rodou hoje\n\t\twhen date(me.start_date) != current_date then 1.01  -- Nao rodou hoje\n\t\twhen me.state = 'running' then 1.02  -- Rodando\n\t\telse 1.03  -- Falha\n\tend as state\nfrom max_execution me\njoin dag d\n\ton me.dag_id = d.dag_id \nwhere me.RN = 1 and d.is_active is true and d.is_paused is False",
+          "refId": "A",
+          "sql": {
+            "columns": [
+              {
+                "parameters": [],
+                "type": "function"
+              }
+            ],
+            "groupBy": [
+              {
+                "property": {
+                  "type": "string"
+                },
+                "type": "groupBy"
+              }
+            ],
+            "limit": 50
+          }
+        }
+      ],
+      "title": "Status Tabelas xpto",
+      "type": "piechart"
+    },
+    {
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 16
+      },
+      "id": 4,
+      "panels": [],
+      "title": "Detalhamento das Execuções",
+      "type": "row"
+    },
+    {
+      "datasource": {
+        "type": "postgres",
+        "uid": "ce75a52b-ceff-4aa5-ac17-b6bc54cf24b6"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "#EAB839",
+                "value": ""
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "state"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "failed": {
+                        "color": "red",
+                        "index": 0,
+                        "text": "FAILED"
+                      },
+                      "not executed today": {
+                        "color": "semi-dark-yellow",
+                        "index": 3,
+                        "text": "NOT EXECUTED TODAY"
+                      },
+                      "running": {
+                        "color": "green",
+                        "index": 1,
+                        "text": "RUNNING"
+                      },
+                      "success": {
+                        "color": "dark-green",
+                        "index": 2,
+                        "text": "SUCCESS"
+                      }
+                    },
+                    "type": "value"
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "custom.width",
+                "value": 105
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "dag"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 317
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "start_date"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 190
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "end_date"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 161
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "dag_duration_minutes"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 171
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "dag_run"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 205
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "duration_in_minutes"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 155
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "dag"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": true,
+                    "title": "",
+                    "url": "https://airflow.de.in.devneon.com.br/dags/${__value.raw}/graph"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 8,
+        "x": 0,
+        "y": 17
+      },
+      "id": 12,
+      "options": {
+        "cellHeight": "md",
+        "footer": {
+          "countRows": false,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": false,
+            "displayName": "state"
+          }
+        ]
+      },
+      "pluginVersion": "9.5.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "postgres",
+            "uid": "ce75a52b-ceff-4aa5-ac17-b6bc54cf24b6"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "with max_execution as (\n\tselect dag_id, execution_date, state, start_date, end_date, row_number() over(partition by dag_id order by start_date desc) RN \n\tFROM public.dag_run \n\twhere \n\t\tstart_date is not null\n)\nselect \n\tme.dag_id as DAG,\n\tcase\n\t\twhen me.state = 'success' and date(me.start_date) = current_date then 'success'  -- Rodou hoje\n\t\twhen date(me.start_date) != current_date then 'not executed today'  -- Nao rodou no dia de hoje\n\t\telse me.state\n\tend as state,\n\tme.start_date,\n\tme.end_date,\n\tme.execution_date as DAG_RUN,\n\tEXTRACT(epoch FROM me.end_date - me.start_date)/60 as duration_in_minutes\nfrom max_execution me\njoin dag d\n\ton me.dag_id = d.dag_id \nwhere me.RN = 1 and d.is_active is true and d.is_paused is False\n\n",
+          "refId": "A",
+          "sql": {
+            "columns": [
+              {
+                "parameters": [],
+                "type": "function"
+              }
+            ],
+            "groupBy": [
+              {
+                "property": {
+                  "type": "string"
+                },
+                "type": "groupBy"
+              }
+            ],
+            "limit": 50
+          }
+        }
+      ],
+      "title": "Status das Execuções",
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "postgres",
+        "uid": "ce75a52b-ceff-4aa5-ac17-b6bc54cf24b6"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "#EAB839",
+                "value": ""
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "dag_url"
+            },
+            "properties": [
+              {
+                "id": "custom.width"
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": true,
+                    "title": "",
+                    "url": "${__value.raw}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "state"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "failed": {
+                        "color": "red",
+                        "index": 0,
+                        "text": "FAILED"
+                      },
+                      "not executed today": {
+                        "color": "semi-dark-yellow",
+                        "index": 3,
+                        "text": "NOT EXECUTED TODAY"
+                      },
+                      "running": {
+                        "color": "green",
+                        "index": 1,
+                        "text": "RUNNING"
+                      },
+                      "success": {
+                        "color": "dark-green",
+                        "index": 2,
+                        "text": "SUCCESS"
+                      }
+                    },
+                    "type": "value"
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "custom.width",
+                "value": 105
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "dag"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 319
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "start_date"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 190
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "end_date"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 161
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "dag_duration_minutes"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 171
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "dag_run"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 205
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "duration_in_minutes"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 155
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "dag"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": true,
+                    "title": "",
+                    "url": "https://airflow.de.in.devneon.com.br/dags/${__value.raw}/graph"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 8,
+        "x": 8,
+        "y": 17
+      },
+      "id": 1,
+      "options": {
+        "cellHeight": "md",
+        "footer": {
+          "countRows": false,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": false,
+            "displayName": "state"
+          }
+        ]
+      },
+      "pluginVersion": "9.5.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "postgres",
+            "uid": "ce75a52b-ceff-4aa5-ac17-b6bc54cf24b6"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "with max_execution as (\n\tselect dag_id, execution_date, state, start_date, end_date, row_number() over(partition by dag_id order by start_date desc) RN \n\tFROM public.dag_run \n\twhere \n\t\tdag_id like '%operacoes_diarias%' \n\t\tor dag_id like '%dimension_client%' \n\t\tor dag_id like '%account_balance%'\n\t\tor dag_id like ' creditocontratocliente'\n\t\tor dag_id like 'IDI_NeonDWBI_Staging'\n\t\tor dag_id like 'IDD_neondwbi_staging'\n\t\tand dag_id not like '%_dev%'\n\t\tand start_date is not null\n)\nselect \n\tme.dag_id as DAG,\n\tcase\n\t\twhen me.state = 'success' and date(me.start_date) = current_date then 'success'  -- Rodou hoje\n\t\twhen date(me.start_date) != current_date then 'not executed today'  -- Nao rodou no dia de hoje\n\t\telse me.state\n\tend as state,\n\tme.start_date,\n\tme.end_date,\n\tme.execution_date as DAG_RUN,\n\tEXTRACT(epoch FROM me.end_date - me.start_date)/60 as duration_in_minutes\nfrom max_execution me\njoin dag d\n\ton me.dag_id = d.dag_id \nwhere me.RN = 1 and d.is_active is true and d.is_paused is False",
+          "refId": "A",
+          "sql": {
+            "columns": [
+              {
+                "parameters": [],
+                "type": "function"
+              }
+            ],
+            "groupBy": [
+              {
+                "property": {
+                  "type": "string"
+                },
+                "type": "groupBy"
+              }
+            ],
+            "limit": 50
+          }
+        }
+      ],
+      "title": "Status das Execuções - Legacy",
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "postgres",
+        "uid": "ce75a52b-ceff-4aa5-ac17-b6bc54cf24b6"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "#EAB839",
+                "value": ""
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "dag_url"
+            },
+            "properties": [
+              {
+                "id": "custom.width"
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": true,
+                    "title": "",
+                    "url": "${__value.raw}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "state"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "failed": {
+                        "color": "red",
+                        "index": 0,
+                        "text": "FAILED"
+                      },
+                      "not executed today": {
+                        "color": "semi-dark-yellow",
+                        "index": 3,
+                        "text": "NOT EXECUTED TODAY"
+                      },
+                      "running": {
+                        "color": "green",
+                        "index": 1,
+                        "text": "RUNNING"
+                      },
+                      "success": {
+                        "color": "dark-green",
+                        "index": 2,
+                        "text": "SUCCESS"
+                      }
+                    },
+                    "type": "value"
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-text"
+                }
+              },
+              {
+                "id": "custom.width",
+                "value": 105
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "dag"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 317
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "start_date"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 190
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "end_date"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 161
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "dag_duration_minutes"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 171
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "dag_run"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 205
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "duration_in_minutes"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 155
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "dag"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": true,
+                    "title": "",
+                    "url": "https://airflow.de.in.devneon.com.br/dags/${__value.raw}/graph"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 8,
+        "x": 16,
+        "y": 17
+      },
+      "id": 14,
+      "options": {
+        "cellHeight": "md",
+        "footer": {
+          "countRows": false,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": false,
+            "displayName": "state"
+          }
+        ]
+      },
+      "pluginVersion": "9.5.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "postgres",
+            "uid": "ce75a52b-ceff-4aa5-ac17-b6bc54cf24b6"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "with max_execution as (\n\tselect dag_id, execution_date, state, start_date, end_date, row_number() over(partition by dag_id order by start_date desc) RN \n\tFROM public.dag_run \n\twhere \n\t\tdag_id in ('account_balance')\n\t\tand start_date is not null\n)\nselect \n\tme.dag_id as DAG,\n\tcase\n\t\twhen me.state = 'success' and date(me.start_date) = current_date then 'success'  -- Rodou hoje\n\t\twhen date(me.start_date) != current_date then 'not executed today'  -- Nao rodou no dia de hoje\n\t\telse me.state\n\tend as state,\n\tme.start_date,\n\tme.end_date,\n\tme.execution_date as DAG_RUN,\n\tEXTRACT(epoch FROM me.end_date - me.start_date)/60 as duration_in_minutes\nfrom max_execution me\njoin dag d\n\ton me.dag_id = d.dag_id \nwhere me.RN = 1 and d.is_active is true and d.is_paused is False",
+          "refId": "A",
+          "sql": {
+            "columns": [
+              {
+                "parameters": [],
+                "type": "function"
+              }
+            ],
+            "groupBy": [
+              {
+                "property": {
+                  "type": "string"
+                },
+                "type": "groupBy"
+              }
+            ],
+            "limit": 50
+          }
+        }
+      ],
+      "title": "Status das Execuções - Tabelas XPTO",
+      "type": "table"
+    },
+    {
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 27
+      },
+      "id": 16,
+      "panels": [],
+      "title": "Volumetria: XXXXX",
+      "type": "row"
+    },
+    {
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "cecc25ef-eb09-44f0-96a3-2cd777726ef9"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "locale"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "trusted.neonpottencial.dbo_lancamentodiariocredito"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 378
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "reference_dt"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 123
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "refined.core_entity.credit_card_transaction"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 308
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "weekday"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 109
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Core Entity"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 97
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Trusted"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 98
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Origem"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 94
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 24,
+        "x": 0,
+        "y": 28
+      },
+      "id": 15,
+      "options": {
+        "cellHeight": "md",
+        "footer": {
+          "countRows": false,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "reference_dt"
+          }
+        ]
+      },
+      "pluginVersion": "9.5.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "cecc25ef-eb09-44f0-96a3-2cd777726ef9"
+          },
+          "format": 1,
+          "rawSQL": "/*with max_execution as (\n\tselect\n\t\t*,\n\t\trow_number() over(partition by core_entity_nm, column_cd, reference_dt order by processed_dt desc) as rn\n\tfrom workspace.dataengineering.monitoring\n)\nselect  \n\tcast(me.reference_dt as varchar) as reference_dt,\n\tdc.weekdayname as weekday,\n\t'card' as CE_00,\n\tmax(case when core_entity_nm = 'card' and me.column_cd='CE' then me.monit_qt end) as \"refined_card\",\n\tmax(case when core_entity_nm = 'card' and me.column_cd='TRUSTED' then me.monit_qt end) as \"trusted_card\",\n\tmax(case when core_entity_nm = 'card' and me.column_cd='ORIGEM' then me.monit_qt end) as \"origin_card\",\n\tmax(case when core_entity_nm = 'card' and me.column_cd='TRUSTED' then me.monit_qt end) - max(case when core_entity_nm = 'card' and me.column_cd='CE' then me.monit_qt end) as \"Dif_card\",\n\n\t'checking_account' as CE_01,\n\tmax(case when core_entity_nm = 'checking_account' and me.column_cd='CE' then me.monit_qt end) as \"refined_checking_account\",\n\tmax(case when core_entity_nm = 'checking_account' and me.column_cd='TRUSTED' then me.monit_qt end) as \"trusted_checking_account\",\n\tmax(case when core_entity_nm = 'checking_account' and me.column_cd='ORIGEM' then me.monit_qt end) as \"origin_checking_account\",\n\tmax(case when core_entity_nm = 'checking_account' and me.column_cd='TRUSTED' then me.monit_qt end) - max(case when core_entity_nm = 'checking_account' and me.column_cd='CE' then me.monit_qt end) as \"Dif_checking_account\",\n\n\t'checking_account_transaction' as CE_02,\n\tmax(case when core_entity_nm = 'checking_account_transaction' and me.column_cd='CE' then me.monit_qt end) as \"refined_checking_account_transaction\",\n\tmax(case when core_entity_nm = 'checking_account_transaction' and me.column_cd='TRUSTED' then me.monit_qt end) as \"trusted_checking_account_transaction\",\n\tmax(case when core_entity_nm = 'checking_account_transaction' and me.column_cd='ORIGEM' then me.monit_qt end) as \"origin_checking_account_transaction\",\n\tmax(case when core_entity_nm = 'checking_account_transaction' and me.column_cd='TRUSTED' then me.monit_qt end) - max(case when core_entity_nm = 'checking_account_transaction' and me.column_cd='CE' then me.monit_qt end) as \"Dif_checking_account_transaction\",\n\n\t'credit_card_account' as CE_03,\n\tmax(case when core_entity_nm = 'credit_card_account' and me.column_cd='CE' then me.monit_qt end) as \"refined_credit_card_account\",\n\tmax(case when core_entity_nm = 'credit_card_account' and me.column_cd='TRUSTED' then me.monit_qt end) as \"trusted_credit_card_account\",\n\tmax(case when core_entity_nm = 'credit_card_account' and me.column_cd='ORIGEM' then me.monit_qt end) as \"origin_credit_card_account\",\n\tmax(case when core_entity_nm = 'credit_card_account' and me.column_cd='TRUSTED' then me.monit_qt end) - max(case when core_entity_nm = 'credit_card_account' and me.column_cd='CE' then me.monit_qt end) as \"Dif_credit_card_account\",\n\n\t'credit_card_invoice' as CE_04,\n\tmax(case when core_entity_nm = 'credit_card_invoice' and me.column_cd='CE' then me.monit_qt end) as \"refined_credit_card_invoice\",\n\tmax(case when core_entity_nm = 'credit_card_invoice' and me.column_cd='TRUSTED' then me.monit_qt end) as \"trusted_credit_card_invoice\",\n\tmax(case when core_entity_nm = 'credit_card_invoice' and me.column_cd='ORIGEM' then me.monit_qt end) as \"origin_credit_card_invoice\",\n\tmax(case when core_entity_nm = 'credit_card_invoice' and me.column_cd='TRUSTED' then me.monit_qt end) - max(case when core_entity_nm = 'credit_card_invoice' and me.column_cd='CE' then me.monit_qt end) as \"Dif_credit_card_invoice\",\n\n\t'credit_card_invoice_transaction' as CE_05,\n\tmax(case when core_entity_nm = 'credit_card_invoice_transaction' and me.column_cd='CE' then me.monit_qt end) as \"refined_credit_card_invoice_transaction\",\n\tmax(case when core_entity_nm = 'credit_card_invoice_transaction' and me.column_cd='TRUSTED' then me.monit_qt end) as \"trusted_credit_card_invoice_transaction\",\n\tmax(case when core_entity_nm = 'credit_card_invoice_transaction' and me.column_cd='ORIGEM' then me.monit_qt end) as \"origin_credit_card_invoice_transaction\",\n\tmax(case when core_entity_nm = 'credit_card_invoice_transaction' and me.column_cd='TRUSTED' then me.monit_qt end) - max(case when core_entity_nm = 'credit_card_invoice_transaction' and me.column_cd='CE' then me.monit_qt end) as \"Dif_credit_card_invoice_transaction\",\n\n\t'credit_card_transaction' as CE_06,\n\tmax(case when core_entity_nm = 'credit_card_transaction' and me.column_cd='CE' then me.monit_qt end) as \"refined_credit_card_transaction\",\n\tmax(case when core_entity_nm = 'credit_card_transaction' and me.column_cd='TRUSTED' then me.monit_qt end) as \"trusted_credit_card_transaction\",\n\tmax(case when core_entity_nm = 'credit_card_transaction' and me.column_cd='ORIGEM' then me.monit_qt end) as \"origin_credit_card_transaction\",\n\tmax(case when core_entity_nm = 'credit_card_transaction' and me.column_cd='TRUSTED' then me.monit_qt end) - max(case when core_entity_nm = 'credit_card_transaction' and me.column_cd='CE' then me.monit_qt end) as \"Dif_credit_card_transaction\",\n\n\t'customer' as CE_07,\n\tmax(case when core_entity_nm = 'customer' and me.column_cd='CE' then me.monit_qt end) as \"refined_customer\",\n\tmax(case when core_entity_nm = 'customer' and me.column_cd='TRUSTED' then me.monit_qt end) as \"trusted_customer\",\n\tmax(case when core_entity_nm = 'customer' and me.column_cd='ORIGEM' then me.monit_qt end) as \"origin_customer\",\n\tmax(case when core_entity_nm = 'customer' and me.column_cd='TRUSTED' then me.monit_qt end) - max(case when core_entity_nm = 'customer' and me.column_cd='CE' then me.monit_qt end) as \"Dif_customer\",\n\n\t'investment_account' as CE_08,\n\tmax(case when core_entity_nm = 'investment_account' and me.column_cd='CE' then me.monit_qt end) as \"refined_investment_account\",\n\tmax(case when core_entity_nm = 'investment_account' and me.column_cd='TRUSTED' then me.monit_qt end) as \"trusted_investment_account\",\n\tmax(case when core_entity_nm = 'investment_account' and me.column_cd='ORIGEM' then me.monit_qt end) as \"origin_investment_account\",\n\tmax(case when core_entity_nm = 'investment_account' and me.column_cd='TRUSTED' then me.monit_qt end) - max(case when core_entity_nm = 'investment_account' and me.column_cd='CE' then me.monit_qt end) as \"Dif_investment_account\",\n\n\t'investment_account_quota' as CE_09,\n\tmax(case when core_entity_nm = 'investment_account_quota' and me.column_cd='CE' then me.monit_qt end) as \"refined_investment_account_quota\",\n\tmax(case when core_entity_nm = 'investment_account_quota' and me.column_cd='TRUSTED' then me.monit_qt end) as \"trusted_investment_account_quota\",\n\tmax(case when core_entity_nm = 'investment_account_quota' and me.column_cd='ORIGEM' then me.monit_qt end) as \"origin_investment_account_quota\",\n\tmax(case when core_entity_nm = 'investment_account_quota' and me.column_cd='TRUSTED' then me.monit_qt end) - max(case when core_entity_nm = 'investment_account_quota' and me.column_cd='CE' then me.monit_qt end) as \"Dif_investment_account_quota\",\n\n\t'loan_contract' as CE_10,\n\tmax(case when core_entity_nm = 'loan_contract' and me.column_cd='CE' then me.monit_qt end) as \"refined_loan_contract\",\n\tmax(case when core_entity_nm = 'loan_contract' and me.column_cd='TRUSTED' then me.monit_qt end) as \"trusted_loan_contract\",\n\tmax(case when core_entity_nm = 'loan_contract' and me.column_cd='ORIGEM' then me.monit_qt end) as \"origin_loan_contract\",\n\tmax(case when core_entity_nm = 'loan_contract' and me.column_cd='TRUSTED' then me.monit_qt end) - max(case when core_entity_nm = 'loan_contract' and me.column_cd='CE' then me.monit_qt end) as \"Dif_loan_contract\",\n\n\t'loan_installment' as CE_11,\n\tmax(case when core_entity_nm = 'loan_installment' and me.column_cd='CE' then me.monit_qt end) as \"refined_loan_installment\",\n\tmax(case when core_entity_nm = 'loan_installment' and me.column_cd='TRUSTED' then me.monit_qt end) as \"trusted_loan_installment\",\n\tmax(case when core_entity_nm = 'loan_installment' and me.column_cd='ORIGEM' then me.monit_qt end) as \"origin_loan_installment\",\n\tmax(case when core_entity_nm = 'loan_installment' and me.column_cd='TRUSTED' then me.monit_qt end) - max(case when core_entity_nm = 'loan_installment' and me.column_cd='CE' then me.monit_qt end) as \"Dif_loan_installment\",\n\n\t'prospect' as CE_12,\n\tmax(case when core_entity_nm = 'prospect' and me.column_cd='CE' then me.monit_qt end) as \"refined_prospect\",\n\tmax(case when core_entity_nm = 'prospect' and me.column_cd='TRUSTED' then me.monit_qt end) as \"trusted_prospect\",\n\tmax(case when core_entity_nm = 'prospect' and me.column_cd='ORIGEM' then me.monit_qt end) as \"origin_prospect\",\n\tmax(case when core_entity_nm = 'prospect' and me.column_cd='TRUSTED' then me.monit_qt end) - max(case when core_entity_nm = 'prospect' and me.column_cd='CE' then me.monit_qt end) as \"Dif_prospect\"\nfrom max_execution me\njoin hive.neondw_bi.dimension_calendar dc\n\ton me.reference_dt = dc.\"date\" \nwhere me.rn = 1\ngroup by cast(me.reference_dt as varchar), dc.weekdayname*/",
+          "refId": "A"
+        }
+      ],
+      "title": "Card",
+      "type": "table"
+    },
+    {
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 37
+      },
+      "id": 5,
+      "panels": [],
+      "title": "Volumetrias",
+      "type": "row"
+    },
+    {
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "cecc25ef-eb09-44f0-96a3-2cd777726ef9"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "center",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": false,
+            "inspect": false,
+            "minWidth": 50,
+            "width": 200
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "locale"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "reference_dt"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 120
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "weekday"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 103
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 9,
+        "w": 24,
+        "x": 0,
+        "y": 38
+      },
+      "id": 2,
+      "options": {
+        "cellHeight": "md",
+        "footer": {
+          "countRows": false,
+          "enablePagination": false,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "reference_dt"
+          }
+        ]
+      },
+      "pluginVersion": "9.5.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "cecc25ef-eb09-44f0-96a3-2cd777726ef9"
+          },
+          "format": 1,
+          "rawSQL": "/*with max_execution as (\n\tselect \n\t\tcore_entity_nm,\n\t\tmonit_qt,\n\t\treference_dt,\n\t\tprocessed_dt,\n\t\trow_number() over(partition by core_entity_nm, reference_dt order by processed_dt desc) as rn\n\tfrom workspace.dataengineering.monitoring\n\twhere column_cd = 'CE'\n)\nselect \n    cast(me.reference_dt as varchar) reference_dt,\n    dc.weekdayname as weekday,\n    max(case when me.core_entity_nm='card' then me.monit_qt end) as card,\n    max(case when me.core_entity_nm='card_hist' then me.monit_qt end) as card_hist,\n    max(case when me.core_entity_nm='checking_account' then me.monit_qt end) as checking_account,\n    max(case when me.core_entity_nm='checking_account_hist' then me.monit_qt end) as checking_account_hist,\n    max(case when me.core_entity_nm='checking_account_transaction' then me.monit_qt end) as checking_account_transaction,\n    max(case when me.core_entity_nm='customer' then me.monit_qt end) as customer,\n    max(case when me.core_entity_nm='customer_hist' then me.monit_qt end) as customer_hist,\n    max(case when me.core_entity_nm='investment_account' then me.monit_qt end) as investment_account,\n    max(case when me.core_entity_nm='investment_account_hist' then me.monit_qt end) as investment_account_hist,\n    max(case when me.core_entity_nm='investment_account_quota' then me.monit_qt end) as investment_account_quota,\n    max(case when me.core_entity_nm='investment_account_quota_hist' then me.monit_qt end) as investment_account_quota_hist,\n    max(case when me.core_entity_nm='loan_contract' then me.monit_qt end) as loan_contract,\n    max(case when me.core_entity_nm='loan_contract_hist' then me.monit_qt end) as loan_contract_hist,\n    max(case when me.core_entity_nm='loan_installment' then me.monit_qt end) as loan_installment,\n    max(case when me.core_entity_nm='loan_installment_hist' then me.monit_qt end) as loan_installment_hist,\n    max(case when me.core_entity_nm='prospect' then me.monit_qt end) as prospect,\n    max(case when me.core_entity_nm='prospect_hist' then me.monit_qt end) as prospect_hist,\n    max(case when me.core_entity_nm='credit_card_account' then me.monit_qt end) as credit_card_account,\n    max(case when me.core_entity_nm='credit_card_account_hist' then me.monit_qt end) as credit_card_account_hist,\n    max(case when me.core_entity_nm='credit_card_transaction' then me.monit_qt end) as credit_card_transaction,\n    max(case when me.core_entity_nm='credit_card_invoice' then me.monit_qt end) as credit_card_invoice,\n    max(case when me.core_entity_nm='credit_card_invoice_hist' then me.monit_qt end) as credit_card_invoice_hist,\n    max(case when me.core_entity_nm='credit_card_invoice_transaction' then me.monit_qt end) as credit_card_invoice_transaction\n from max_execution me\n join hive.neondw_bi.dimension_calendar dc\n\ton me.reference_dt = dc.\"date\" \n where rn = 1\n group by cast(reference_dt as varchar), dc.weekdayname*/",
+          "refId": "A"
+        }
+      ],
+      "title": "Volumetrias",
+      "type": "table"
+    },
+    {
+      "collapsed": false,
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 47
+      },
+      "id": 6,
+      "panels": [],
+      "title": "Casos Especiais",
+      "type": "row"
+    },
+    {
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "cecc25ef-eb09-44f0-96a3-2cd777726ef9"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "locale"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "trusted.neonpottencial.dbo_lancamentodiariocredito"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 374
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "reference_dt"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 123
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "refined.core_entity.credit_card_transaction"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 308
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "weekday"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 109
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 15,
+        "x": 0,
+        "y": 48
+      },
+      "id": 8,
+      "options": {
+        "cellHeight": "md",
+        "footer": {
+          "countRows": false,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "reference_dt"
+          }
+        ]
+      },
+      "pluginVersion": "9.5.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "cecc25ef-eb09-44f0-96a3-2cd777726ef9"
+          },
+          "format": 1,
+          "rawSQL": "/*with max_execution as (\n\tselect\n\t\t*,\n\t\trow_number() over(partition by core_entity_nm, reference_dt order by processed_dt desc) as rn\n\tfrom workspace.dataengineering.monitoring\n\twhere column_cd = 'ESP'\n)\nselect  \n\tcast(me.reference_dt as varchar) as reference_dt,\n\tdc.weekdayname as weekday,\n\tmax(case when me.core_entity_nm='dbo_lancamentodiariocredito' then me.monit_vl end) as \"trusted.neonpottencial.dbo_lancamentodiariocredito\",\n\tmax(case when me.core_entity_nm='credit_card_transaction' then me.monit_vl end) as \"refined.core_entity.credit_card_transaction\",\n\tmax(case when me.core_entity_nm='lancamentodiariocredito' then me.monit_vl end) as \"neonpottencial.dbo.lancamentodiariocredito\"\nfrom max_execution me\njoin hive.neondw_bi.dimension_calendar dc\n\ton me.reference_dt = dc.\"date\" \nwhere me.rn = 1\ngroup by cast(me.reference_dt as varchar), dc.weekdayname*/",
+          "refId": "A"
+        }
+      ],
+      "title": "Validação diaria TPV Credito",
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "trino-datasource",
+        "uid": "cecc25ef-eb09-44f0-96a3-2cd777726ef9"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "reference_dt"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 121
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "weekday"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 80
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "total_trans"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "locale"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "trans_no_card_uuid"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "locale"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "percent_trans_no_card_uuid"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 4
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "transactions_without_card_uuid"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 233
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "trans_no_card_uuid"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 149
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "total_trans"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 90
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 12,
+        "w": 9,
+        "x": 15,
+        "y": 48
+      },
+      "id": 10,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "reference_dt"
+          }
+        ]
+      },
+      "pluginVersion": "9.5.2",
+      "targets": [
+        {
+          "datasource": {
+            "type": "trino-datasource",
+            "uid": "cecc25ef-eb09-44f0-96a3-2cd777726ef9"
+          },
+          "format": 0,
+          "rawSQL": "/*with max_execution as (\n\tselect\n\t\t*,\n\t\trow_number() over(partition by reference_dt, column_cd order by processed_dt desc) as rn\n\tfrom workspace.dataengineering.monitoring\n\twhere column_nm = 'card_uuid' and column_cd in ('ESP_CUUID_NULL', 'ESP_CUUID_TOT')\n)\nselect \n\tcast(me.reference_dt as varchar) as reference_dt,\n\tdc.weekdayname as weekday,\n\tmax(case when me.column_cd='ESP_CUUID_NULL' then me.monit_qt end) as \"trans_no_card_uuid\",\n\tmax(case when me.column_cd='ESP_CUUID_TOT' then me.monit_qt end) as \"total_trans\",\n\tcast( max(case when me.column_cd='ESP_CUUID_NULL' then me.monit_qt end) as double) / max(case when me.column_cd='ESP_CUUID_TOT' then me.monit_qt end) * 100 as \"percent_trans_no_card_uuid\"*/\nfrom max_execution me\njoin hive.neondw_bi.dimension_calendar dc\n\ton me.reference_dt = dc.\"date\" \nwhere rn = 1\ngroup by cast(me.reference_dt as varchar), dc.weekdayname",
+          "refId": "A"
+        }
+      ],
+      "title": "Validação de compra de débito",
+      "type": "table"
+    }
+  ],
+  "refresh": "",
+  "schemaVersion": 38,
+  "style": "dark",
+  "tags": [],
+  "templating": {
+    "list": [
+      {
+        "datasource": {
+          "type": "postgres",
+          "uid": "bafd0e6b-6430-47aa-84ed-c920cd07b882"
+        },
+        "filters": [],
+        "hide": 0,
+        "name": "Filters",
+        "skipUrlSync": false,
+        "type": "adhoc"
+      }
+    ]
+  },
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "timepicker": {
+    "hidden": false
+  },
+  "timezone": "",
+  "title": "Airflow - Success Rate",
+  "uid": "ad84e954-97a7-4ae1-b417-ee6363e87242",
+  "version": 14,
+  "weekStart": ""
+}

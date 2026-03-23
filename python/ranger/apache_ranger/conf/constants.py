@@ -1,0 +1,5 @@
+HIVE_WORKSPACE_SECRET_NAME='hml/engenhariadedados/hive-server-workspace-eks-external'
+RANGER_SECRET_NAME='prod/engenhariadedados/ranger/svc_airflow'
+SLACK_TOKEN_SECRET_NAME='hml/engenhariadedados/slack/token'
+GOOGLE_DRIVE_TOKEN_SECRET_NAME='hml/engenhariadedados/workspace/svc_engenhariadedados'
+REGION='sa-east-1'

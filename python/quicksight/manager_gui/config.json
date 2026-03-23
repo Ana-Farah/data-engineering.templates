@@ -1,0 +1,20 @@
+{
+    "list_users": {
+        "AwsAccountId": "str",
+        "MaxResults": "int",
+        "Namespace": "str"
+    },
+    "describe_user": {
+        "UserName": "str",
+        "AwsAccountId": "str",
+        "Namespace": "str"
+    },
+    "update_user": {
+        "UserName": "str",
+        "AwsAccountId": "str",
+        "Namespace": "str",
+        "Email": "str",
+        "Role": "str",
+        "CustomPermissionsName": "str"
+    }
+}

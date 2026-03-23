@@ -1,0 +1,38 @@
+# Diretorio local oculto .terraform
+.terraform
+
+# .tfstate files
+*.tfstate
+*.tfstate.*
+
+# Crash log files
+*.log
+
+# Ignorar qualquer arquivo .tfvars gerados automaticamente para cada execucao do Terraform.
+# Muitos .tfvars sao gerenciados como parte da configuracao e devem ser incluidos
+# no controle de versao
+#
+# *.tfvars
+
+# Ignorar os arquivos override por serem normalmente usados para sobrescrever localmente
+# os recursos e, por isso, nao sao versionados
+# override.tf
+# override.tf.json
+# *_override.tf
+# *_override.tf.json
+
+# Incluir arquivos override que voce desejar adicionar ao controle de versao usando um padrao de negacao
+#
+# !example_override.tf
+
+# Incluir arquivos tfplan para ignorar os outputs do comando plan: terraform plan -out=tfplan
+# example: *tfplan*
+*.tfplan
+# docs/.~-*
+
+# Ignorar os arquivos de configuracao CLI
+#.terraformrc
+#terraform.rc
+
+# Ignorar infracost
+.infracost

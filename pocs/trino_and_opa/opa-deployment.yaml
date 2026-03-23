@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: opa
+  labels:
+    app: opa
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: opa
+  template:
+    metadata:
+      labels:
+        app: opa
+    spec:
+      containers:
+        - name: opa
+          image: openpolicyagent/opa:latest
+          args: ["run", "--server", "--addr", ":8181"] # Mesmos argumentos do comando `docker run`
+          ports:
+            - containerPort: 8181
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: opa
+spec:
+  type: LoadBalancer
+  ports:
+    - protocol: TCP
+      port: 8181
+      targetPort: 8181
+  selector:
+    app: opa

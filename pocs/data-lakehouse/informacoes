@@ -1,0 +1,5 @@
+user=admin
+password=rangerR0cks!
+
+A conexao do trino tem que ser com a porta 8080 pois é a porta utilizada na rede interna onde os serviços estão no Docker
+jdbc:trino://trino-host:8080/memory

@@ -1,0 +1,2912 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'alejandro coll oliver'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'alejandro-20coll-20oliver'
+    release: jupyterhub
+  name: jhub-claim-alejandro-20coll-20oliver
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'alexandre correa alves'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'alexandre-20correa-20alves'
+    release: jupyterhub
+  name: jhub-claim-alexandre-20correa-20alves
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'ana beatriz rodrigues de andrade graca'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'ana-20beatriz-20rodrigues-20de-20andrade-20graca'
+    release: jupyterhub
+  name: jhub-claim-ana-20beatriz-20rodrigues-20de-20andrade-20graca
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'ana carolina fernandes dos reis'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'ana-20carolina-20fernandes-20dos-20reis'
+    release: jupyterhub
+  name: jhub-claim-ana-20carolina-20fernandes-20dos-20reis
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'ana lucia andrade'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'ana-20lucia-20andrade'
+    release: jupyterhub
+  name: jhub-claim-ana-20lucia-20andrade
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'ana paula sandes de souza'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'ana-20paula-20sandes-20de-20souza'
+    release: jupyterhub
+  name: jhub-claim-ana-20paula-20sandes-20de-20souza
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'andre vieira santos silva'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'andre-20vieira-20santos-20silva'
+    release: jupyterhub
+  name: jhub-claim-andre-20vieira-20santos-20silva
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'andreza cardoso pimenta'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'andreza-20cardoso-20pimenta'
+    release: jupyterhub
+  name: jhub-claim-andreza-20cardoso-20pimenta
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'arnaldo carlos lucas'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'arnaldo-20carlos-20lucas'
+    release: jupyterhub
+  name: jhub-claim-arnaldo-20carlos-20lucas
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'aroldo jose costa'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'aroldo-20jose-20costa'
+    release: jupyterhub
+  name: jhub-claim-aroldo-20jose-20costa
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'bruno antunes ribeiro cruz'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'bruno-20antunes-20ribeiro-20cruz'
+    release: jupyterhub
+  name: jhub-claim-bruno-20antunes-20ribeiro-20cruz
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'bruno de sousa rocha'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'bruno-20de-20sousa-20rocha'
+    release: jupyterhub
+  name: jhub-claim-bruno-20de-20sousa-20rocha
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'bruno mesquita de arruda'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'bruno-20mesquita-20de-20arruda'
+    release: jupyterhub
+  name: jhub-claim-bruno-20mesquita-20de-20arruda
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'bruno rocha'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'bruno-20rocha'
+    release: jupyterhub
+  name: jhub-claim-bruno-20rocha
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'carlos augusto goncalves stankevicius'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'carlos-20augusto-20goncalves-20stankevicius'
+    release: jupyterhub
+  name: jhub-claim-carlos-20augusto-20goncalves-20stankevicius
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'carlos vendramini'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'carlos-20vendramini'
+    release: jupyterhub
+  name: jhub-claim-carlos-20vendramini
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'claudio gervasio de lisboa'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'claudio-20gervasio-20de-20lisboa'
+    release: jupyterhub
+  name: jhub-claim-claudio-20gervasio-20de-20lisboa
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'cleverson felipe gryczak de lima'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'cleverson-20felipe-20gryczak-20de-20lima'
+    release: jupyterhub
+  name: jhub-claim-cleverson-20felipe-20gryczak-20de-20lima
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'daniel matte freitas'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'daniel-20matte-20freitas'
+    release: jupyterhub
+  name: jhub-claim-daniel-20matte-20freitas
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'daniel murata'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'daniel-20murata'
+    release: jupyterhub
+  name: jhub-claim-daniel-20murata
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'denner rychard bocardi dos santos'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'denner-20rychard-20bocardi-20dos-20santos'
+    release: jupyterhub
+  name: jhub-claim-denner-20rychard-20bocardi-20dos-20santos
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'diego maciel geronimo'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'diego-20maciel-20geronimo'
+    release: jupyterhub
+  name: jhub-claim-diego-20maciel-20geronimo
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'diego mendes monteiro do nascimento'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'diego-20mendes-20monteiro-20do-20nascimento'
+    release: jupyterhub
+  name: jhub-claim-diego-20mendes-20monteiro-20do-20nascimento
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'edimar cardoso'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'edimar-20cardoso'
+    release: jupyterhub
+  name: jhub-claim-edimar-20cardoso
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'everaldo jose da silva junior'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'everaldo-20jose-20da-20silva-20junior'
+    release: jupyterhub
+  name: jhub-claim-everaldo-20jose-20da-20silva-20junior
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'ezequias pereira de souza'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'ezequias-20pereira-20de-20souza'
+    release: jupyterhub
+  name: jhub-claim-ezequias-20pereira-20de-20souza
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'fabiano sousa gomes dos santos'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'fabiano-20sousa-20gomes-20dos-20santos'
+    release: jupyterhub
+  name: jhub-claim-fabiano-20sousa-20gomes-20dos-20santos
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'fabio araujo dos santos'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'fabio-20araujo-20dos-20santos'
+    release: jupyterhub
+  name: jhub-claim-fabio-20araujo-20dos-20santos
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'fabio augusto da costa alves'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'fabio-20augusto-20da-20costa-20alves'
+    release: jupyterhub
+  name: jhub-claim-fabio-20augusto-20da-20costa-20alves
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'fernanda correa da costa'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'fernanda-20correa-20da-20costa'
+    release: jupyterhub
+  name: jhub-claim-fernanda-20correa-20da-20costa
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'fernanda paulino leite'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'fernanda-20paulino-20leite'
+    release: jupyterhub
+  name: jhub-claim-fernanda-20paulino-20leite
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'fernando dias da costa'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'fernando-20dias-20da-20costa'
+    release: jupyterhub
+  name: jhub-claim-fernando-20dias-20da-20costa
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'gabriel mello silva'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'gabriel-20mello-20silva'
+    release: jupyterhub
+  name: jhub-claim-gabriel-20mello-20silva
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'gabriela montosa nunes'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'gabriela-20montosa-20nunes'
+    release: jupyterhub
+  name: jhub-claim-gabriela-20montosa-20nunes
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'giancarlo lester pelaez arancibia'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'giancarlo-20lester-20pelaez-20arancibia'
+    release: jupyterhub
+  name: jhub-claim-giancarlo-20lester-20pelaez-20arancibia
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'giseli rodrigues da costa'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'giseli-20rodrigues-20da-20costa'
+    release: jupyterhub
+  name: jhub-claim-giseli-20rodrigues-20da-20costa
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'gleice juli santos'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'gleice-20juli-20santos'
+    release: jupyterhub
+  name: jhub-claim-gleice-20juli-20santos
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'guilherme juan ortiz brejeiro'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'guilherme-20juan-20ortiz-20brejeiro'
+    release: jupyterhub
+  name: jhub-claim-guilherme-20juan-20ortiz-20brejeiro
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'guilherme machado nobile'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'guilherme-20machado-20nobile'
+    release: jupyterhub
+  name: jhub-claim-guilherme-20machado-20nobile
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'helena cristina souto fonseca'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'helena-20cristina-20souto-20fonseca'
+    release: jupyterhub
+  name: jhub-claim-helena-20cristina-20souto-20fonseca
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'iran barros nunes filho'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'iran-20barros-20nunes-20filho'
+    release: jupyterhub
+  name: jhub-claim-iran-20barros-20nunes-20filho
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'jeferson de lara'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'jeferson-20de-20lara'
+    release: jupyterhub
+  name: jhub-claim-jeferson-20de-20lara
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'joao victor laitano coelho silva'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'joao-20victor-20laitano-20coelho-20silva'
+    release: jupyterhub
+  name: jhub-claim-joao-20victor-20laitano-20coelho-20silva
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'juliana mayumi kinoshita'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'juliana-20mayumi-20kinoshita'
+    release: jupyterhub
+  name: jhub-claim-juliana-20mayumi-20kinoshita
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'juliano monteiro mendes'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'juliano-20monteiro-20mendes'
+    release: jupyterhub
+  name: jhub-claim-juliano-20monteiro-20mendes
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'karine de oliveira santos'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'karine-20de-20oliveira-20santos'
+    release: jupyterhub
+  name: jhub-claim-karine-20de-20oliveira-20santos
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'kauan de jesus sacramento'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'kauan-20de-20jesus-20sacramento'
+    release: jupyterhub
+  name: jhub-claim-kauan-20de-20jesus-20sacramento
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'laryssa biroli pereira da silva'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'laryssa-20biroli-20pereira-20da-20silva'
+    release: jupyterhub
+  name: jhub-claim-laryssa-20biroli-20pereira-20da-20silva
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'leandro ribeiro calixto'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'leandro-20ribeiro-20calixto'
+    release: jupyterhub
+  name: jhub-claim-leandro-20ribeiro-20calixto
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'leonardo de almeida barbosa'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'leonardo-20de-20almeida-20barbosa'
+    release: jupyterhub
+  name: jhub-claim-leonardo-20de-20almeida-20barbosa
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'leonardo patrocinio dos reis'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'leonardo-20patrocinio-20dos-20reis'
+    release: jupyterhub
+  name: jhub-claim-leonardo-20patrocinio-20dos-20reis
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'litchi sun zulato'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'litchi-20sun-20zulato'
+    release: jupyterhub
+  name: jhub-claim-litchi-20sun-20zulato
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'lucas da cunha botto castellan'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'lucas-20da-20cunha-20botto-20castellan'
+    release: jupyterhub
+  name: jhub-claim-lucas-20da-20cunha-20botto-20castellan
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'lucas mendes santos'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'lucas-20mendes-20santos'
+    release: jupyterhub
+  name: jhub-claim-lucas-20mendes-20santos
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'luciano luiz fenich filho'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'luciano-20luiz-20fenich-20filho'
+    release: jupyterhub
+  name: jhub-claim-luciano-20luiz-20fenich-20filho
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'luiza satiko ivanaga marinho'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'luiza-20satiko-20ivanaga-20marinho'
+    release: jupyterhub
+  name: jhub-claim-luiza-20satiko-20ivanaga-20marinho
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'maila zorzan dos santos'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'maila-20zorzan-20dos-20santos'
+    release: jupyterhub
+  name: jhub-claim-maila-20zorzan-20dos-20santos
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'manoel carlos gomes'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'manoel-20carlos-20gomes'
+    release: jupyterhub
+  name: jhub-claim-manoel-20carlos-20gomes
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'marcel simonelli manzotti'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'marcel-20simonelli-20manzotti'
+    release: jupyterhub
+  name: jhub-claim-marcel-20simonelli-20manzotti
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'maycon da silva leal'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'maycon-20da-20silva-20leal'
+    release: jupyterhub
+  name: jhub-claim-maycon-20da-20silva-20leal
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'michele lima de andrade'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'michele-20lima-20de-20andrade'
+    release: jupyterhub
+  name: jhub-claim-michele-20lima-20de-20andrade
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'milene andressa mondek'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'milene-20andressa-20mondek'
+    release: jupyterhub
+  name: jhub-claim-milene-20andressa-20mondek
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'milton fideles da silva'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'milton-20fideles-20da-20silva'
+    release: jupyterhub
+  name: jhub-claim-milton-20fideles-20da-20silva
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'monique souza santos'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'monique-20souza-20santos'
+    release: jupyterhub
+  name: jhub-claim-monique-20souza-20santos
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'murillo almeida dos santos torres'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'murillo-20almeida-20dos-20santos-20torres'
+    release: jupyterhub
+  name: jhub-claim-murillo-20almeida-20dos-20santos-20torres
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'natalia cezaro tyminski'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'natalia-20cezaro-20tyminski'
+    release: jupyterhub
+  name: jhub-claim-natalia-20cezaro-20tyminski
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'nathalia laudano'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'nathalia-20laudano'
+    release: jupyterhub
+  name: jhub-claim-nathalia-20laudano
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'newton koodi terada horimouti'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'newton-20koodi-20terada-20horimouti'
+    release: jupyterhub
+  name: jhub-claim-newton-20koodi-20terada-20horimouti
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'nicolas silva pereira reboucas carvalho'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'nicolas-20silva-20pereira-20reboucas-20carvalho'
+    release: jupyterhub
+  name: jhub-claim-nicolas-20silva-20pereira-20reboucas-20carvalho
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'nilson jorge da cunha neto'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'nilson-20jorge-20da-20cunha-20neto'
+    release: jupyterhub
+  name: jhub-claim-nilson-20jorge-20da-20cunha-20neto
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'paulo cavalcanti pessoa'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'paulo-20cavalcanti-20pessoa'
+    release: jupyterhub
+  name: jhub-claim-paulo-20cavalcanti-20pessoa
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'paulo henrique luz de oliveira'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'paulo-20henrique-20luz-20de-20oliveira'
+    release: jupyterhub
+  name: jhub-claim-paulo-20henrique-20luz-20de-20oliveira
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'pedro candido do nascimento filho'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'pedro-20candido-20do-20nascimento-20filho'
+    release: jupyterhub
+  name: jhub-claim-pedro-20candido-20do-20nascimento-20filho
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'philippe quadros santos'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'philippe-20quadros-20santos'
+    release: jupyterhub
+  name: jhub-claim-philippe-20quadros-20santos
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'rafael da ponte barbosa'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'rafael-20da-20ponte-20barbosa'
+    release: jupyterhub
+  name: jhub-claim-rafael-20da-20ponte-20barbosa
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'rafael estreich sparremberger'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'rafael-20estreich-20sparremberger'
+    release: jupyterhub
+  name: jhub-claim-rafael-20estreich-20sparremberger
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'rafael martins buck de godoy'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'rafael-20martins-20buck-20de-20godoy'
+    release: jupyterhub
+  name: jhub-claim-rafael-20martins-20buck-20de-20godoy
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'raphael garcia'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'raphael-20garcia'
+    release: jupyterhub
+  name: jhub-claim-raphael-20garcia
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'ricardo augusto fernandes junior'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'ricardo-20augusto-20fernandes-20junior'
+    release: jupyterhub
+  name: jhub-claim-ricardo-20augusto-20fernandes-20junior
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'richard egidio batista da silva'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'richard-20egidio-20batista-20da-20silva'
+    release: jupyterhub
+  name: jhub-claim-richard-20egidio-20batista-20da-20silva
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'roberta gomes da silva sena'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'roberta-20gomes-20da-20silva-20sena'
+    release: jupyterhub
+  name: jhub-claim-roberta-20gomes-20da-20silva-20sena
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'rodolfo luiz dos santos barbosa'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'rodolfo-20luiz-20dos-20santos-20barbosa'
+    release: jupyterhub
+  name: jhub-claim-rodolfo-20luiz-20dos-20santos-20barbosa
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'rodrigo etore evangelista ponzetto'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'rodrigo-20etore-20evangelista-20ponzetto'
+    release: jupyterhub
+  name: jhub-claim-rodrigo-20etore-20evangelista-20ponzetto
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'rony nelson da silva'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'rony-20nelson-20da-20silva'
+    release: jupyterhub
+  name: jhub-claim-rony-20nelson-20da-20silva
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'rosemary inacio de andrade'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'rosemary-20inacio-20de-20andrade'
+    release: jupyterhub
+  name: jhub-claim-rosemary-20inacio-20de-20andrade
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'sara selis nery soares'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'sara-20selis-20nery-20soares'
+    release: jupyterhub
+  name: jhub-claim-sara-20selis-20nery-20soares
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'sebastiao monteiro de jesus junior'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'sebastiao-20monteiro-20de-20jesus-20junior'
+    release: jupyterhub
+  name: jhub-claim-sebastiao-20monteiro-20de-20jesus-20junior
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'sergio henrique capelari zaccarelli'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'sergio-20henrique-20capelari-20zaccarelli'
+    release: jupyterhub
+  name: jhub-claim-sergio-20henrique-20capelari-20zaccarelli
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'sergio tadeu paiva campos'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'sergio-20tadeu-20paiva-20campos'
+    release: jupyterhub
+  name: jhub-claim-sergio-20tadeu-20paiva-20campos
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'silmara oliveira cavalcante'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'silmara-20oliveira-20cavalcante'
+    release: jupyterhub
+  name: jhub-claim-silmara-20oliveira-20cavalcante
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'simone rodrigues wiltenburg sales'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'simone-20rodrigues-20wiltenburg-20sales'
+    release: jupyterhub
+  name: jhub-claim-simone-20rodrigues-20wiltenburg-20sales
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'sofia vieira queiroz de almeida'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'sofia-20vieira-20queiroz-20de-20almeida'
+    release: jupyterhub
+  name: jhub-claim-sofia-20vieira-20queiroz-20de-20almeida
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'stephanie fernandes scortecci'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'stephanie-20fernandes-20scortecci'
+    release: jupyterhub
+  name: jhub-claim-stephanie-20fernandes-20scortecci
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'taina meneses de lima'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'taina-20meneses-20de-20lima'
+    release: jupyterhub
+  name: jhub-claim-taina-20meneses-20de-20lima
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'thalyta maria peres genaro vilas boas'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'thalyta-20maria-20peres-20genaro-20vilas-20boas'
+    release: jupyterhub
+  name: jhub-claim-thalyta-20maria-20peres-20genaro-20vilas-20boas
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'vanessa soares calandriello'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'vanessa-20soares-20calandriello'
+    release: jupyterhub
+  name: jhub-claim-vanessa-20soares-20calandriello
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'victor aleff pontes dos santos nascimento'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'victor-20aleff-20pontes-20dos-20santos-20nascimento'
+    release: jupyterhub
+  name: jhub-claim-victor-20aleff-20pontes-20dos-20santos-20nascimento
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'virginia jannalyth zapata la rosa'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'virginia-20jannalyth-20zapata-20la-20rosa'
+    release: jupyterhub
+  name: jhub-claim-virginia-20jannalyth-20zapata-20la-20rosa
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'vitor santana'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'vitor-20santana'
+    release: jupyterhub
+  name: jhub-claim-vitor-20santana
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'wagner leao costa filho'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'wagner-20leao-20costa-20filho'
+    release: jupyterhub
+  name: jhub-claim-wagner-20leao-20costa-20filho
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'wellington viana da silva'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'wellington-20viana-20da-20silva'
+    release: jupyterhub
+  name: jhub-claim-wellington-20viana-20da-20silva
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'yaming lin'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'yaming-20lin'
+    release: jupyterhub
+  name: jhub-claim-yaming-20lin
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'yuri oliveira'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'yuri-20oliveira'
+    release: jupyterhub
+  name: jhub-claim-yuri-20oliveira
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: 'yves junqueira'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: 'yves-20junqueira'
+    release: jupyterhub
+  name: jhub-claim-yves-20junqueira
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
+---

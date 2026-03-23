@@ -1,0 +1,43 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: job-backup-{{username}}
+  namespace: jhub
+spec:
+  completions: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: debian
+        image: 707388649197.dkr.ecr.sa-east-1.amazonaws.com/base-images/debian:aws-cli
+        command: ["/bin/sh", "-c"]
+        args: ["aws s3 sync s3://jupyterhub-backup-tmp/$USER_NAME/ /tmp/efs/"]
+        env:
+        - name: USER_NAME
+          value: '{{username}}'
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - mountPath: /tmp/efs
+          name: pvc-efs
+      volumes:
+      - name: pvc-efs
+        persistentVolumeClaim:
+          claimName: jhub-claim-{{username}}
+      nodeSelector:
+        nodegroupname: ng-jupyterhub
+      tolerations:
+        - key: nodegroupname
+          operator: Equal
+          value: ng-jupyterhub
+          effect: NoSchedule
+      # affinity:
+      #   nodeAffinity:
+      #     requiredDuringSchedulingIgnoredDuringExecution:
+      #       nodeSelectorTerms:
+      #       - matchExpressions:
+      #         - key: topology.kubernetes.io/zone
+      #           operator: In
+      #           values:
+      #           - sa-east-1a

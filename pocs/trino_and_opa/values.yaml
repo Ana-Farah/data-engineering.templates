@@ -1,0 +1,37 @@
+catalogs:
+  sqlserver: |
+    connector.name=sqlserver
+    connection-url=jdbc:sqlserver://sqlserver:1433;databaseName=employee;encrypt=false
+    connection-user=sa
+    connection-password=SQLServerPassword123
+
+coordinator:
+  additionalConfigFiles:
+    is_coordinator.txt: |
+      true
+    # password-authenticator.properties: |
+    #   ldap.url=ldap://VAWPNEONDC03.neon.local:389
+    #   ldap.allow-insecure=true
+    #   ldap.user-bind-pattern=neon\\${USER}
+    #   ldap.user-base-dn=OU=Users,OU=Sites,DC=neon,DC=local
+    #   ldap.group-auth-pattern=(&(objectClass=*)(|(memberof=CN=GRP-G-Datalake_Users_R,OU=Global,OU=Groups,OU=Sites,DC=neon,DC=local)(memberof=CN=GRP-G-Presto_Users,OU=Global,OU=Groups,OU=Sites,DC=neon,DC=local)(memberof=CN=grp-g-presto-service_users,OU=Global,OU=Groups,OU=Sites,DC=neon,DC=local))(sAMAccountName=${USER}))
+    #   password-authenticator.name=ldap
+    access-control.properties: |
+      access-control.name=opa
+      opa.policy.uri=http://opa:8181/v1/data/trino/allow
+      opa.policy.column-masking-uri=http://opa:8181/v1/data/trino/column_masking
+      opa.log-responses=true
+      opa.log-requests=true 
+
+server:
+  workers: 1
+
+# Configurações básicas do serviço
+service:
+  enabled: true
+  type: LoadBalancer  # Manter como ClusterIP se estiver usando Ingress
+  ports:
+    - port: 8080 # Porta interna do Trino
+      targetPort: 8080 # Porta do aplicativo no contêiner
+
+

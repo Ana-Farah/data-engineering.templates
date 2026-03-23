@@ -1,0 +1,27 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    hub.jupyter.org/username: '{{ username | replace("-20", " ") }}'
+    volume.beta.kubernetes.io/storage-class: efs-jhub
+    volume.beta.kubernetes.io/storage-provisioner: efs.csi.aws.com
+    volume.kubernetes.io/storage-provisioner: efs.csi.aws.com
+  finalizers:
+  - kubernetes.io/pvc-protection
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-0.0.1-set.by.chartpress
+    component: singleuser-storage
+    heritage: jupyterhub
+    hub.jupyter.org/username: '{{ username }}'
+    release: jupyterhub
+  name: jhub-claim-{{username}}
+  namespace: jhub
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: efs-jhub
+  volumeMode: Filesystem
